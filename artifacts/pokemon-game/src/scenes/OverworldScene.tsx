@@ -396,6 +396,22 @@ export default function OverworldScene() {
       }
     }
 
+    // Draw overlay tiles (BEFORE player so player appears on top)
+    const ovAtlas = atlasOverlay.current;
+    if (ovAtlas && ovAtlas.naturalWidth) {
+      const OV_COLS = 8;
+      for (let ty = 0; ty < VIEWPORT_H; ty++) {
+        for (let tx = 0; tx < VIEWPORT_W; tx++) {
+          const cell = getCellAt(camX + tx, camY + ty);
+          if (!cell || !cell.o) continue;
+          const idx = cell.o - 1;
+          const sx = (idx % OV_COLS) * TILE_SIZE;
+          const sy = Math.floor(idx / OV_COLS) * TILE_SIZE;
+          ctx.drawImage(ovAtlas, sx, sy, TILE_SIZE, TILE_SIZE, tx * TILE_SIZE, ty * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        }
+      }
+    }
+
     const px = (player.x - camX) * TILE_SIZE;
     const py = (player.y - camY) * TILE_SIZE;
 
@@ -431,22 +447,6 @@ export default function OverworldScene() {
       ctx.fillRect(px + 3, py + 2, 10, 14);
       ctx.fillStyle = "#f8d8a8";
       ctx.fillRect(px + 4, py, 8, 8);
-    }
-
-    // Draw overlay tiles (on top of player/NPCs, with transparency)
-    const ovAtlas = atlasOverlay.current;
-    if (ovAtlas && ovAtlas.naturalWidth) {
-      const OV_COLS = 8;
-      for (let ty = 0; ty < VIEWPORT_H; ty++) {
-        for (let tx = 0; tx < VIEWPORT_W; tx++) {
-          const cell = getCellAt(camX + tx, camY + ty);
-          if (!cell || !cell.o) continue;
-          const idx = cell.o - 1;
-          const sx = (idx % OV_COLS) * TILE_SIZE;
-          const sy = Math.floor(idx / OV_COLS) * TILE_SIZE;
-          ctx.drawImage(ovAtlas, sx, sy, TILE_SIZE, TILE_SIZE, tx * TILE_SIZE, ty * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-        }
-      }
     }
 
     // ── Prop canopy tops (drawn AFTER player — player walks behind the canopy) ──
