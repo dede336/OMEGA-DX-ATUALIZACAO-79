@@ -17,30 +17,11 @@ export default function DialogBox({ onDismiss }: DialogBoxProps) {
       setDisplayText("");
       return;
     }
-    setIsTyping(true);
-    setDisplayText("");
-    let i = 0;
-    if (timerRef.current) clearInterval(timerRef.current);
-    timerRef.current = setInterval(() => {
-      i++;
-      setDisplayText(currentText.slice(0, i));
-      if (i >= currentText.length) {
-        setIsTyping(false);
-        if (timerRef.current) clearInterval(timerRef.current);
-      }
-    }, 22);
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
+    setIsTyping(false);
+    setDisplayText(currentText);
   }, [currentText]);
 
   const handleAdvance = () => {
-    if (isTyping) {
-      setDisplayText(currentText);
-      setIsTyping(false);
-      if (timerRef.current) clearInterval(timerRef.current);
-      return;
-    }
     dismissDialog();
     onDismiss?.();
   };
