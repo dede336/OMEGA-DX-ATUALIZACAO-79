@@ -232,7 +232,7 @@ export default function OverworldScene() {
         const splitRow = getPropSplitRow(prop);
         const blockY = prop.y + splitRow;
         if (newX >= prop.x && newX < prop.x + prop.w && newY >= blockY && newY < prop.y + prop.h) {
-          if (prop.src.includes("egg_")) {
+          if (prop.src.includes("barril")) {
             showDialog("Um ovo prestes a chocar!");
           }
           return;
