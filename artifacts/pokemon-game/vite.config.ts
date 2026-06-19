@@ -2,7 +2,35 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import path from "path";
+import fs from "fs";
 import runtimeErrorOverlay from "@replit/vite-plugin-runtime-error-modal";
+
+function saveMapPlugin(): import("vite").Plugin {
+  const mapsDir = path.resolve(import.meta.dirname, "public/maps");
+  return {
+    name: "save-map",
+    configureServer(server) {
+      server.middlewares.use("/api/save-map", async (req, res) => {
+        if (req.method !== "POST") { res.statusCode = 405; res.end("Method Not Allowed"); return; }
+        let body = "";
+        req.on("data", (chunk: Buffer) => { body += chunk.toString(); });
+        req.on("end", () => {
+          try {
+            const map = JSON.parse(body);
+            if (!map.id) { res.statusCode = 400; res.end(JSON.stringify({ error: "Missing map id" })); return; }
+            const file = path.join(mapsDir, `${map.id}.json`);
+            fs.writeFileSync(file, JSON.stringify(map, null, 2), "utf-8");
+            res.setHeader("Content-Type", "application/json");
+            res.end(JSON.stringify({ ok: true, file }));
+          } catch (e: any) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ error: e.message }));
+          }
+        });
+      });
+    },
+  };
+}
 
 const rawPort = process.env.PORT;
 
@@ -32,6 +60,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     runtimeErrorOverlay(),
+    saveMapPlugin(),
     ...(process.env.NODE_ENV !== "production" &&
     process.env.REPL_ID !== undefined
       ? [

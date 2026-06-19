@@ -1430,6 +1430,26 @@ function MapEditor() {
     notify("✓ Mapa salvo e aplicado ao jogo!");
   };
 
+  const handleSaveToFile = async () => {
+    if (!editingMap) return;
+    const map = { ...editingMap, displayName };
+    try {
+      const res = await fetch("/api/save-map", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(map),
+      });
+      const json = await res.json();
+      if (json.ok) {
+        notify("✓ Mapa gravado no arquivo em disco!");
+      } else {
+        notify("✗ Erro ao gravar: " + (json.error || "desconhecido"));
+      }
+    } catch (e: any) {
+      notify("✗ Falha na requisição: " + e.message);
+    }
+  };
+
   const handleExport = () => {
     if (!editingMap) return;
     const data = JSON.stringify({ ...editingMap, displayName }, null, 2);
@@ -1641,6 +1661,9 @@ function MapEditor() {
           style={{ ...inp, minWidth:120, maxWidth:180 }} placeholder="Nome do mapa" title="Renomear mapa" />
         <button onClick={handleSave} style={btnGreen} title="Salvar e aplicar ao jogo">
           💾 SALVAR
+        </button>
+        <button onClick={handleSaveToFile} style={{ ...btnGreen, background:"#1a5a1a", border:"1px solid #44cc44" }} title="Gravar mapa no arquivo em disco (permanente)">
+          📁 GRAVAR
         </button>
         <button onClick={handleExport} style={btnBase} title="Exportar JSON">⬇ EXPORT</button>
         <button onClick={handleImport} style={btnBase} title="Importar JSON">⬆ IMPORT</button>
