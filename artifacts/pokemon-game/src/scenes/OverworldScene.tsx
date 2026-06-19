@@ -347,6 +347,22 @@ export default function OverworldScene() {
       }
     }
 
+    // Draw overlay tiles right after base tiles — underneath NPCs, props, and player
+    const ovAtlas = atlasOverlay.current;
+    if (ovAtlas && ovAtlas.naturalWidth) {
+      const OV_COLS = 8;
+      for (let ty = 0; ty < VIEWPORT_H; ty++) {
+        for (let tx = 0; tx < VIEWPORT_W; tx++) {
+          const cell = getCellAt(camX + tx, camY + ty);
+          if (!cell || !cell.o) continue;
+          const idx = cell.o - 1;
+          const sx = (idx % OV_COLS) * TILE_SIZE;
+          const sy = Math.floor(idx / OV_COLS) * TILE_SIZE;
+          ctx.drawImage(ovAtlas, sx, sy, TILE_SIZE, TILE_SIZE, tx * TILE_SIZE, ty * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        }
+      }
+    }
+
     for (const npc of currentMap.npcs) {
       const sx = (npc.x - camX) * TILE_SIZE;
       const sy2 = (npc.y - camY) * TILE_SIZE;
@@ -392,22 +408,6 @@ export default function OverworldScene() {
           const splitScrnY = Math.round(splitFrac * screenH);
           ctx.drawImage(img, 0, splitSrcY, img.naturalWidth, img.naturalHeight - splitSrcY,
             screenX, screenY + splitScrnY, screenW, screenH - splitScrnY);
-        }
-      }
-    }
-
-    // Draw overlay tiles (BEFORE player so player appears on top)
-    const ovAtlas = atlasOverlay.current;
-    if (ovAtlas && ovAtlas.naturalWidth) {
-      const OV_COLS = 8;
-      for (let ty = 0; ty < VIEWPORT_H; ty++) {
-        for (let tx = 0; tx < VIEWPORT_W; tx++) {
-          const cell = getCellAt(camX + tx, camY + ty);
-          if (!cell || !cell.o) continue;
-          const idx = cell.o - 1;
-          const sx = (idx % OV_COLS) * TILE_SIZE;
-          const sy = Math.floor(idx / OV_COLS) * TILE_SIZE;
-          ctx.drawImage(ovAtlas, sx, sy, TILE_SIZE, TILE_SIZE, tx * TILE_SIZE, ty * TILE_SIZE, TILE_SIZE, TILE_SIZE);
         }
       }
     }
