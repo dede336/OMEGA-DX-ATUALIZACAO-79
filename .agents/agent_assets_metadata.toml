@@ -1,0 +1,139 @@
+uploads = []
+
+[[generated]]
+id = "5tsK0Tso73Z7cTH0GGdGN"
+uri = "file://artifacts/omega-dx10/assets/images/icon.png"
+type = "image"
+title = "generated_image"
+
+[[generated]]
+id = "AybEf99LibTR2HiJpi_70"
+uri = "file://artifacts/omega-dx10/assets/images/map_bg.png"
+type = "image"
+title = "generated_image"
+
+[[outputs]]
+id = "u3KQ87HhSxy3l0bvJRGR5"
+uri = "file://omega-dx10.zip"
+type = "unspecified"
+title = "OMEGA DX10 — Código-fonte atualizado"
+
+[[outputs]]
+id = "dxzAs8NAST4dvGfaORf66"
+uri = "file://omega-dx10-completo.zip"
+type = "unspecified"
+title = "OMEGA DX10 — Código-fonte completo (atualizado)"
+
+[[outputs]]
+id = "o8UiKkuqVZPJQ2Ifl4pem"
+uri = "file://artifacts/omega-dx10/assets/images/deco_house.png"
+type = "image"
+title = "Casa (deco_house.png)"
+
+[[outputs]]
+id = "-n6LkF3yfR7qo_EHXOCOK"
+uri = "file://artifacts/pokemon-game/public/pokeemerald/sprites/player/brendan_walk.png"
+type = "image"
+title = "Brendan (walk sprite)"
+
+[[outputs]]
+id = "m3HB5cSfmGtqsqStPdmlX"
+uri = "file://artifacts/pokemon-game/public/pokeemerald/sprites/player/may_walk.png"
+type = "image"
+title = "May (walk sprite)"
+
+[[outputs]]
+id = "oSwnc7q5OX4YFLVv-1GXc"
+uri = "file://attached_assets/tiles_output.png"
+type = "image"
+title = "Tiles extraídos do .pixil"
+
+[[outputs]]
+id = "ZWVV6vuPZB6dxrTPh9K70"
+uri = "file://artifacts/pokemon-game/public/pokeemerald/tilesets/atlas_overlay.png"
+type = "image"
+title = "Atlas Overlay (4132 tiles, 256×4144px)"
+
+[[outputs]]
+id = "wVcUd7jQP6mo5ifqXm96h"
+uri = "file://overlay_tiles.zip"
+type = "unspecified"
+title = "Overlay Tiles — 4.132 PNGs individuais (1,8 MB)"
+
+[[outputs]]
+id = "NFZgaAEllve9aqkOg0Be1"
+uri = "file://attached_assets/kingwhamon_no_bg.png"
+type = "image"
+title = "kingwhamon sem fundo"
+
+[[outputs]]
+id = "w1f85E6fryJJesBlwArDu"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_fire.png"
+type = "image"
+title = "🔥 Fogo"
+
+[[outputs]]
+id = "uM-E0c615MKsJDWI1WHwQ"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_water.png"
+type = "image"
+title = "💧 Água"
+
+[[outputs]]
+id = "Q3nOioEJrYYAmfn6JvMl2"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_wind.png"
+type = "image"
+title = "🌀 Vento"
+
+[[outputs]]
+id = "gDm_QBOhsicywp11y-pJ0"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_earth.png"
+type = "image"
+title = "🌍 Terra"
+
+[[outputs]]
+id = "PMbZbCF7g8exa2uw3zWms"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_plant.png"
+type = "image"
+title = "🌿 Planta"
+
+[[outputs]]
+id = "X61TIEldEflkNELecghjq"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_ice.png"
+type = "image"
+title = "❄️ Gelo"
+
+[[outputs]]
+id = "8zkvS6_HvHDmta5AgLRXx"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_lightning.png"
+type = "image"
+title = "⚡ Relâmpago"
+
+[[outputs]]
+id = "eGJEZT-t4JfJEQV3FHlo9"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_light.png"
+type = "image"
+title = "✨ Luz"
+
+[[outputs]]
+id = "9NTl6RRcLsOsaA8ZY0lkh"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_dark.png"
+type = "image"
+title = "🌑 Trevas"
+
+[[outputs]]
+id = "5VEI0vjTlLoevAm1HgAbB"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_metal.png"
+type = "image"
+title = "⚙️ Metal"
+
+[[outputs]]
+id = "ggMwkOCh5BJhKcD_NiGc3"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_null.png"
+type = "image"
+title = "⬜ Nulo"
+
+[[outputs]]
+id = "WD7CQj_cBMM1T9-jcAPIi"
+uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_special.gif"
+type = "image"
+title = "⭐ Especial"

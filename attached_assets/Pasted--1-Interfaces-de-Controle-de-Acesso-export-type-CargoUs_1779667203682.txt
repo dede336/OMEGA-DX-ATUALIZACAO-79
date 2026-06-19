@@ -1,0 +1,79 @@
+// 1. Interfaces de Controle de Acesso
+export type CargoUsuario = "ADMIN" | "ASSISTENTE" | "JOGADOR";
+
+export interface ContaEspecial {
+    id: string;
+    username: string;
+    senhaHash: string; // Senha pré-criptografada para segurança
+    cargo: CargoUsuario;
+    permissoes: string[];
+    digibank: any[];
+    correio: any[];
+}
+
+// 2. Contas fixas salvas no código fonte
+export const CONTAS_SISTEMA_FIXAS: ContaEspecial[] = [
+    {
+        id: "sys-admin-01",
+        username: "SuperAdmin_Digimon",
+        // Hash de exemplo (Recomendado usar bcrypt no seu login para validar)
+        senhaHash: "$2b$10$EixZaYVK1V96528FEXXToOHAQxCJDHgM123AdminSecureHash", 
+        cargo: "ADMIN",
+        permissoes: [
+            "enviar_correio_global", 
+            "enviar_digimon_recompensa", 
+            "configurar_gacha", 
+            "travar_troca_hunter", 
+            "alternar_rede_global"
+        ],
+        digibank: [], // Admins podem começar vazios ou com Digimons de teste
+        correio: []
+    },
+    {
+        id: "sys-assistant-02",
+        username: "Suporte_Digital",
+        senhaHash: "$2b$10$AbC123XyZ456SecureAssistantHashForSystem",
+        cargo: "ASSISTENTE",
+        permissoes: [
+            "enviar_correio_global", 
+            "enviar_digimon_recompensa", // Permissão para ajudar jogadores com o bug do correio
+            "visualizar_logs"
+        ],
+        digibank: [],
+        correio: []
+    }
+];
+
+// 3. Sistema de Inicialização (Roda quando o servidor liga)
+export class InicializadorSistema {
+    private database: any;
+
+    constructor(instanciaBancoDados: any) {
+        this.database = instanciaBancoDados;
+    }
+
+    /**
+     * Garante que as contas Admin e Assistente existam no banco de dados do Replit
+     */
+    public async garantirContasEspeciais(): Promise<void> {
+        console.log("⚙️ Verificando integridade das contas de administração...");
+
+        for (const conta of CONTAS_SISTEMA_FIXAS) {
+            // Procura se o Admin ou Assistente já estão cadastrados no banco
+            const contaExistente = await this.database.buscarUsuarioPorId(conta.id);
+
+            if (!contaExistente) {
+                // Se não existir, salva de forma permanente no banco de dados
+                await this.database.criarUsuarioSistema(conta);
+                console.log(`✅ Conta de ${conta.cargo} (${conta.username}) injetada com sucesso no banco de dados!`);
+            } else {
+                // Se já existir, garante que as permissões estejam atualizadas com o código fonte
+                await this.database.atualizarPermissoesSistema(conta.id, {
+                    cargo: conta.cargo,
+                    permissoes: conta.permissoes
+                });
+                console.log(`🔒 Conta de ${conta.cargo} (${conta.username}) já operacional e sincronizada.`);
+            }
+        }
+    }
+}

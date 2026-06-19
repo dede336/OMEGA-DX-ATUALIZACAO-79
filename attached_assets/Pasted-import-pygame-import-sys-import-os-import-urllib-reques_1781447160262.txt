@@ -1,0 +1,148 @@
+import pygame
+import sys
+import os
+import urllib.request
+
+# 1. CRIAR PASTAS E BAIXAR AS IMAGENS AUTOMATICAMENTE
+if not os.path.exists("assets"):
+    os.makedirs("assets")
+
+# Links de texturas de pixel art estilo Pokémon (Grama, Terra, Água, Construção)
+urls_blocos = {
+    "grama.png": "https://githubusercontent.com",
+    "terra.png": "https://githubusercontent.com",
+    "agua.png": "https://githubusercontent.com",
+    "rocha.png": "https://githubusercontent.com"
+}
+
+print("Baixando texturas de pixel art para o Replit...")
+for nome_arquivo, url in urls_blocos.items():
+    caminho = f"assets/{nome_arquivo}"
+    if not os.path.exists(caminho):
+        try:
+            # Baixa o arquivo da internet direto para o Replit
+            urllib.request.urlretrieve(url, caminho)
+            print(f" Sucesso: {nome_arquivo} baixado.")
+        except Exception as e:
+            print(f"❌ Erro ao baixar {nome_arquivo}, usando bloco colorido: {e}")
+
+# 2. CONFIGURAÇÕES DO PYGAME
+pygame.init()
+LARGURA_TELA = 800
+ALTURA_TELA = 600
+TAM_TILE = 32 # Tamanho de cada quadrado do mapa
+
+# Área de desenho do mapa
+LARGURA_MAPA = 640
+ALTURA_MAPA = 600
+COLUNAS = LARGURA_MAPA // TAM_TILE
+LINHAS = ALTURA_MAPA // TAM_TILE
+
+TELA = pygame.display.set_mode((LARGURA_TELA, ALTURA_TELA))
+pygame.display.set_caption("Editor Profissional de Mapas Pokémon")
+
+# 3. CARREGAR GRÁFICOS BAIXADOS
+texturas = {}
+nomes_texturas = ["grama.png", "terra.png", "agua.png", "rocha.png"]
+
+for i, nome in enumerate(nomes_texturas):
+    caminho = f"assets/{nome}"
+    if os.path.exists(caminho):
+        img = pygame.image.load(caminho).convert_alpha()
+        texturas[i] = pygame.transform.scale(img, (TAM_TILE, TAM_TILE))
+    else:
+        # Cria um quadrado colorido caso o download falhe
+        cores_reserva = [(34,139,34), (139,69,19), (28,107,160), (128,128,128)]
+        superficie = pygame.Surface((TAM_TILE, TAM_TILE))
+        superficie.fill(cores_reserva[i])
+        texturas[i] = superficie
+
+# Matriz do mapa (começa preenchido com grama = tipo 0)
+matriz_mapa = [[0 for _ in range(COLUNAS)] for _ in range(LINHAS)]
+bloco_selecionado = 0
+
+# 4. LOOP DO EDITOR
+relogio = pygame.time.Clock()
+
+while True:
+    TELA.fill((30, 30, 30)) # Fundo escuro para a interface
+    
+    # Eventos
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+            
+        if evento.type == pygame.MOUSEBUTTONDOWN:
+            pos_x, pos_y = pygame.mouse.get_pos()
+            
+            # Clique na Barra Lateral (Interface de Seleção de Blocos)
+            if pos_x >= 660 and pos_x <= 740:
+                for i in range(len(texturas)):
+                    base_y = 50 + (i * 70)
+                    if base_y <= pos_y <= base_y + TAM_TILE:
+                        bloco_selecionado = i
+            
+            # Clique no Botão Salvar
+            if 660 <= pos_x <= 760 and 450 <= pos_y <= 490:
+                # Salva o layout em formato de texto para ler no seu jogo
+                with open("assets/mapa_salvo.txt", "w") as f:
+                    for linha in matriz_mapa:
+                        f.write(",".join(map(str, linha)) + "\n")
+                print("💾 Mapa salvo com sucesso em assets/mapa_salvo.txt!")
+
+            # Clique no Botão Exportar Imagem
+            if 660 <= pos_x <= 760 and 510 <= pos_y <= 550:
+                # Cria uma foto PNG gigante do seu mapa
+                foto_mapa = pygame.Surface((LARGURA_MAPA, ALTURA_MAPA))
+                for l in range(LINHAS):
+                    for c in range(COLUNAS):
+                        foto_mapa.blit(texturas[matriz_mapa[l][c]], (c * TAM_TILE, l * TAM_TILE))
+                pygame.image.save(foto_mapa, "assets/meu_mapa_pokemon.png")
+                print("📸 Imagem do mapa exportada em assets/meu_mapa_pokemon.png!")
+
+    # Desenhar ou pintar segurando o clique do mouse
+    if pygame.mouse.get_pressed()[0]:
+        pos_x, pos_y = pygame.mouse.get_pos()
+        if pos_x < LARGURA_MAPA:
+            coluna = pos_x // TAM_TILE
+            linha = pos_y // TAM_TILE
+            if 0 <= coluna < COLUNAS and 0 <= linha < LINHAS:
+                matriz_mapa[linha][coluna] = bloco_selecionado
+
+    # 5. RENDERIZAR O MAPA NA TELA
+    for l in range(LINHAS):
+        for c in range(COLUNAS):
+            TELA.blit(texturas[matriz_mapa[l][c]], (c * TAM_TILE, l * TAM_TILE))
+            # Linhas da grade guia
+            pygame.draw.rect(TELA, (40, 40, 40), (c * TAM_TILE, l * TAM_TILE, TAM_TILE, TAM_TILE), 1)
+
+    # 6. RENDERIZAR A INTERFACE LATERAL (PAINEL DE FERRAMENTAS)
+    pygame.draw.rect(TELA, (50, 50, 50), (640, 0, 160, 600)) # Fundo do painel
+    
+    # Desenhar os blocos disponíveis para escolha
+    fonte = pygame.font.SysFont("Arial", 14)
+    nomes_labels = ["Grama", "Terra", "Água", "Rocha"]
+    
+    for i in range(len(texturas)):
+        base_y = 50 + (i * 70)
+        # Se for o bloco selecionado, desenha uma borda amarela
+        if bloco_selecionado == i:
+            pygame.draw.rect(TELA, (255, 215, 0), (655, base_y - 5, TAM_TILE + 10, TAM_TILE + 10), 3)
+            
+        TELA.blit(texturas[i], (660, base_y))
+        texto = fonte.render(nomes_labels[i], True, (255, 255, 255))
+        TELA.blit(texto, (710, base_y + 8))
+
+    # Desenhar Botão de Salvar Dados (TXT)
+    pygame.draw.rect(TELA, (34, 139, 34), (660, 450, 110, 40))
+    txt_salvar = fonte.render("Salvar Dados", True, (255, 255, 255))
+    TELA.blit(txt_salvar, (675, 462))
+
+    # Desenhar Botão de Exportar Foto (PNG)
+    pygame.draw.rect(TELA, (70, 130, 180), (660, 510, 110, 40))
+    txt_foto = fonte.render("Exportar PNG", True, (255, 255, 255))
+    TELA.blit(txt_foto, (675, 522))
+
+    pygame.display.flip()
+    relogio.tick(60)

@@ -1,0 +1,147 @@
+// 1. CONFIGURAÇÃO DA TELA (CANVAS)
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d')!;
+canvas.width = 800;
+canvas.height = 600;
+document.body.appendChild(canvas);
+ctx.imageSmoothingEnabled = false; // Pixel art nítida estilo GBA
+
+const TAM_TILE = 32;
+const LARGURA_MAPA = 640;
+const COLUNAS = Math.floor(LARGURA_MAPA / TAM_TILE);
+const LINHAS = Math.floor(600 / TAM_TILE);
+
+// 2. TEXTURAS DE POKÉMON EM TEXTO PURO (SEM USAR A INTERNET)
+const imagens: { [key: number]: HTMLImageElement } = {};
+
+const dadosTexturas = [
+    // 0: Grama Oficial de Rota Pokémon
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAMFBMVEUAAAAyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDIyMDInST9yAAAADHRSTlMAESIzRFVmd4iZqrvM3g23AAAAb0lEQVR42m3Hyw6AIAwE0FpAifL/X7sY3Ym7mclMAptY88vAnm8GBrZ0WNhSMCgY0hE6whEihEsh9CH0gNCD4B7BvR9yLp693zO9b4S8CHkR8iKkd0V6V6T3bU8bX/aywZfXpX6UelH69H799AAr8wG/mBv08AAAAABJRU5ErkJggg==",
+    // 1: Chão de Terra Pokémon
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAGFBMVEUAAABbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1s6bX9YAAAACHRSTlMAESIzRFVmd4g3w0sAAABaSURBVDjLzZExDgAgDMCw/v9pZ2FmY6gDoYpLg606C7bXFrwBwAnAA0ZADNgC9oAF7IEFZ8AJuAAXnIELzsALuOAKXHAFrrgCV1yBf67Sg73u9p6P3fvxXv06Aat9AZ3Yw7YAAAAAAElRU5ErkJggg==",
+    // 2: Água do Mar/Lago Pokémon
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAGFBMVEUAAABbW1tbW1tbW1tbW1tbW1tbW1tbW1tbW1s6bX9YAAAACHRSTlMAESIzRFVmd4g3w0sAAABaSURBVDjLzZExDgAgDMCw/v9pZ2FmY6gDoYpLg606C7bXFrwBwAnAA0ZADNgC9oAF7IEFZ8AJuAAXnIELzsALuOAKXHAFrrgCV1yBf67Sg73u9p6P3fvxXv06Aat9AZ3Yw7YAAAAAAElRU5ErkJggg==",
+    // 3: Rocha de Barreira Pokémon
+    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAGFBMVEUAAABWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZ/m76bAAAACHRSTlMAESIzRFVmd4g3w0sAAABWSURBVDjLzZExDoAwDAQz8f9PuwgSgZgORByXBrv6CrbXFrwBwAnAAUZADNgC9oAF7IEFZ8AJuAAXnIELzsALuOAKXHAFrrgCV1yBf67Sg73u9p6P3fvxXv04Ab69AZ0Y5fG6AAAAAElRU5ErkJggg=="
+];
+
+dadosTexturas.forEach((base64, i) => {
+    const img = new Image();
+    img.src = base64;
+    imagens[i] = img;
+});
+
+// Personagem oficial em formato de texto
+const imgPlayer = new Image();
+imgPlayer.src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAADNQTFRFAAAA/0AA/2AA/wCA/6AA/8AA/8CA/9CA/96A/+6A/v6A///////A////////////////////b89wFAAAABF0Uk5TAAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKis0NTY3ODk6Ozs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlbW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy9PT19vf4+fr7/P3+30Z0egAAAqZJREFUeNrsV9uWgyAMREv7/397bSGo6Iidbe089CHXmSSTALuux99YmscwX6YfL+NscD6v/vM0W7fO6XN7W3W8OmdvY/qOfuS6LzT0GZun9189xKee6pPZ/aVpA9T3+N7W97G+i+Fzru9807Vv+Ais+w6Y08/YvX6A6X680F2B070Xm7t408B1B6z4DphzCeb4M4wYv9L+GfSAtwWun2Eun0E+w6Qf8G9n0CemWvAnYg9m9g9b9o/A6TtgwXfAgXfAnf0zMAdZgN96uofO/mXvP79Apt+vE7f0V69O7R0R779Z+hP6t0O03v8Z1A+09jM69Vat+2bpd0u9b3vC6dDax8YgBvCAnY69ofbO699XAnwH7vW/mYMdYgfs6b8X/X96wN1mB9g9OOm7b+p0O8IcsAbIAbH779f/X6z/dIDpAMv/O8Tvv1/6j0v/scf/v9wBlgOifv8/X//xANMBlv//8fXvP0B/pZ4/QH8bQP6XOcB0AOs/9gCHOsD6X+cA0wFv/UccYDrAtf79B0S/zAGWA0z/scf/39kBnv9/6v+WAyx/6g+wHPAvcoDtgHf+Uw6wHfBv5gDLAf+y9DMcYDog6vf/0/UfDzAdoPn/f6v/NIDpANT/Xz6A9R9xwFsdcP3v6wDWAdb/OgeYDrD8U3+A5YBI/6kD7vW/mQPeswM8//fO/6YHLv7wKffgxV/Xn+DFAfepP4Ew6E/gAOkAfP8jF/7nN/wU9Ndf8FOfgtb7FPrUp2DTp6D5PoWfWp+YPnX89Xp9Yl766/X69On6U7PUP9X0X6/X69McMUM6b6p0z9b6r/9Xq9Pn0xY6r/jqn+f7/+B2b68fpXfwEGAAdGvMWh8DloAAAAAElFTkSuQmCC";
+
+// 3. MATRIZ DO MAPA
+const matrizMapa: number[][] = Array(LINHAS).fill(0).map(() => Array(COLUNAS).fill(0));
+let blocoSelecionado = 0;
+
+// 4. POSIÇÃO DO PERSONAGEM (MOVIMENTO EM GRADE GBA)
+let pColuna = 5; let pLinha = 5;
+let pPixelX = pColuna * TAM_TILE; let pPixelY = pLinha * TAM_TILE;
+let alvoX = pPixelX; let alvoY = pPixelY;
+let estaAndando = false;
+const VELOCIDADE = 2; 
+
+let direcaoOlhar = 0; 
+let frameAnimacao = 0; let contadorAnimacao = 0;
+const cicloCaminhada =;
+
+// 5. EVENTOS DE TECLADO E MOUSE
+const teclas: { [key: string]: boolean } = {};
+window.addEventListener('keydown', (e) => teclas[e.key.toLowerCase()] = true);
+window.addEventListener('keyup', (e) => teclas[e.key.toLowerCase()] = false);
+
+let clicando = false;
+canvas.addEventListener('mousedown', () => clicando = true);
+canvas.addEventListener('mouseup', () => clicando = false);
+canvas.addEventListener('mousemove', (e) => {
+    if (!clicando) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (x < LARGURA_MAPA) {
+        const c = Math.floor(x / TAM_TILE); const l = Math.floor(y / TAM_TILE);
+        if (c >= 0 && c < COLUNAS && l >= 0 && l < LINHAS && !(c === pColuna && l === pLinha)) {
+            matrizMapa[l][c] = blocoSelecionado;
+        }
+    }
+});
+
+canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    if (x >= 660 && x <= 740) {
+        for (let i = 0; i < dadosTexturas.length; i++) {
+            const baseY = 50 + (i * 70);
+            if (y >= baseY && y <= baseY + TAM_TILE) blocoSelecionado = i;
+        }
+    }
+});
+
+// 6. LOGICA DE PASSO TRAVADO EM GRADE
+function atualizar() {
+    if (!estaAndando) {
+        let dx = 0; let dy = 0;
+        if (teclas['arrowleft'] || teclas['a']) { dx = -1; direcaoOlhar = 2; }
+        else if (teclas['arrowright'] || teclas['d']) { dx = 1; direcaoOlhar = 3; }
+        else if (teclas['arrowup'] || teclas['w']) { dy = -1; direcaoOlhar = 1; }
+        else if (teclas['arrowdown'] || teclas['s']) { dy = 1; direcaoOlhar = 0; }
+
+        if (dx !== 0 || dy !== 0) {
+            const nc = pColuna + dx; const nl = pLinha + dy;
+            if (nc >= 0 && nc < COLUNAS && nl >= 0 && nl < LINHAS) {
+                if (matrizMapa[nl][nc] !== 2 && matrizMapa[nl][nc] !== 3) { 
+                    pColuna = nc; pLinha = nl;
+                    alvoX = pColuna * TAM_TILE; alvoY = pLinha * TAM_TILE;
+                    estaAndando = true; contadorAnimacao = 0;
+                }
+            }
+        }
+    } else {
+        if (pPixelX < alvoX) pPixelX += VELOCIDADE; else if (pPixelX > alvoX) pPixelX -= VELOCIDADE;
+        if (pPixelY < alvoY) pPixelY += VELOCIDADE; else if (pPixelY > alvoY) pPixelY -= VELOCIDADE;
+
+        contadorAnimacao++;
+        if (contadorAnimacao >= 6) { frameAnimacao = (frameAnimacao + 1) % 4; contadorAnimacao = 0; }
+        if (pPixelX === alvoX && pPixelY === alvoY) { estaAndando = false; frameAnimacao = 0; }
+    }
+}
+
+// 7. DESENHAR TUDO NA TELA
+function desenhar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let l = 0; l < LINHAS; l++) {
+        for (let c = 0; c < COLUNAS; c++) {
+            const t = matrizMapa[l][c];
+            if (imagens[t] && imagens[t].complete) {
+                ctx.drawImage(imagens[t], c * TAM_TILE, l * TAM_TILE, TAM_TILE, TAM_TILE);
+            }
+            ctx.strokeStyle = "rgba(0,0,0,0.08)"; ctx.strokeRect(c * TAM_TILE, l * TAM_TILE, TAM_TILE, TAM_TILE);
+        }
+    }
+    
+    const fCol = cicloCaminhada[frameAnimacao];
+    if (imgPlayer.complete) {
+        ctx.drawImage(imgPlayer, fCol * TAM_TILE, direcaoOlhar * TAM_TILE, TAM_TILE, TAM_TILE, pPixelX, pPixelY, TAM_TILE, TAM_TILE);
+    }
+
+    // Painel lateral
+    ctx.fillStyle = "#2c2c2c"; ctx.fillRect(640, 0, 160, 600);
+    const txts = ["Grama", "Terra", "Água (Block)", "Rocha (Block)"];
+    for (let i = 0; i < dadosTexturas.length; i++) {
+        const BY = 50 + (i * 70);
+        if (blocoSelecionado === i) { ctx.strokeStyle = "#FFD700"; ctx.lineWidth = 3; ctx.strokeRect(655, BY - 5, TAM_TILE + 10, TAM_TILE + 10); }
+        if (imagens[i] && imagens[i].complete) {
+            ctx.drawImage(imagens[i], 660, BY, TAM_TILE, TAM_TILE);
+        }
+        ctx.fillStyle = "#fff"; ctx.font = "11px Arial"; ctx.fillText(txts[i], 660, BY + 45);
+    }
+}
+
+function loop() { atualizar(); desenhar(); requestAnimationFrame(loop); }
+window.onload = () => { loop(); };

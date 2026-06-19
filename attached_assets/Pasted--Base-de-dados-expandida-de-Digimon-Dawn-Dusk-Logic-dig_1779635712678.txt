@@ -1,0 +1,149 @@
+# Base de dados expandida de Digimon (Dawn/Dusk Logic)
+digimon_database = {
+    # --- LINHA GOMAMON (Aquático / Água-Gelo) ---
+    "Gomamon": {
+        "nivel": "Rookie", "atributo": "Vaccine", "elemento_principal": "Água (Water)",
+        "status_base": {"HP": 108, "MP": 122, "Attack": 76, "Defense": 65, "Spirit": 65, "Speed": 66},
+        "ataques": {
+            "ataque_base": {"nome": "Garra Afiada", "elemento": "Físico", "descricao": "Ataca com garras afiadas."},
+            "ataque_special": {"nome": "Peixes Marchantes", "elemento": "Água", "descricao": "Comanda peixes para atacar."}
+        },
+        "proxima_evolucao": "Ikkakumon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Ikkakumon": {
+        "nivel": "Champion", "atributo": "Vaccine", "elemento_principal": "Água (Water)",
+        "status_base": {"HP": 174, "MP": 168, "Attack": 105, "Defense": 105, "Spirit": 88, "Speed": 76},
+        "ataques": {
+            "ataque_base": {"nome": "Investida de Chifre", "elemento": "Físico", "descricao": "Ataca usando seu chifre resistente."},
+            "ataque_special": {"nome": "Torpede Harpoon", "elemento": "Água/Gelo", "descricao": "Dispara seu chifre que se regenera."}
+        },
+        "proxima_evolucao": "Zudomon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Zudomon": {
+        "nivel": "Ultimate", "atributo": "Vaccine", "elemento_principal": "Água (Water)",
+        "status_base": {"HP": 222, "MP": 211, "Attack": 139, "Defense": 133, "Spirit": 104, "Speed": 95},
+        "ataques": {
+            "ataque_base": {"nome": "Martelo de Ferro", "elemento": "Físico", "descricao": "Golpe esmagador com o martelo."},
+            "ataque_special": {"nome": "Faísca de Martelo", "elemento": "Água/Eletricidade", "descricao": "Bate o martelo criando faíscas elétricas e ondas de choque."}
+        },
+        "proxima_evolucao": "Plesiomon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Plesiomon": {
+        "nivel": "Mega", "atributo": "Data", "elemento_principal": "Água (Water)",
+        "status_base": {"HP": 268, "MP": 310, "Attack": 142, "Defense": 141, "Spirit": 161, "Speed": 143},
+        "ataques": {
+            "ataque_base": {"nome": "Mordida de Água", "elemento": "Água", "descricao": "Uma mordida subaquática feroz."},
+            "ataque_special": {"nome": "Sorrow Blue", "elemento": "Água/Gelo", "descricao": "Dispara um raio estridente que congela a alma do inimigo."}
+        },
+        "proxima_evolucao": "Nível Máximo Alcançado", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    # --- LINHA BLACKSALAMON (Trevas) ---
+    "BlackSalamon": {
+        "nivel": "Rookie", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 94, "MP": 115, "Attack": 63, "Defense": 51, "Spirit": 73, "Speed": 71},
+        "ataques": {
+            "ataque_base": {"nome": "Arranhão Sombrio", "elemento": "Trevas", "descricao": "Um corte rápido com garras escuras."},
+            "ataque_special": {"nome": "Uivo de Cachorrinho", "elemento": "Trevas", "descricao": "Um uivo agudo que paralisa os oponentes."}
+        },
+        "proxima_evolucao": "BlackTailmon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "BlackTailmon": {
+        "nivel": "Champion", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 140, "MP": 165, "Attack": 92, "Defense": 73, "Spirit": 96, "Speed": 112},
+        "ataques": {
+            "ataque_base": {"nome": "Tapa Duplo", "elemento": "Físico", "descricao": "Desfere tapas rápidos sequenciais."},
+            "ataque_special": {"nome": "Olhar de Gato", "elemento": "Trevas", "descricao": "Hipnotiza os inimigos com um olhar sombrio."}
+        },
+        "proxima_evolucao": "LadyDevimon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "LadyDevimon": {
+        "nivel": "Ultimate", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 204, "MP": 242, "Attack": 114, "Defense": 105, "Spirit": 128, "Speed": 121},
+        "ataques": {
+            "ataque_base": {"nome": "Lança de Escuridão", "elemento": "Trevas", "descricao": "Transforma sua mão em uma estaca sombria."},
+            "ataque_special": {"nome": "Asa da Escuridão", "elemento": "Trevas", "descricao": "Invoca morcegos negros para destruir o alvo."}
+        },
+        "proxima_evolucao": "Lilithmon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Lilithmon": {
+        "nivel": "Mega", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 251, "MP": 335, "Attack": 135, "Defense": 129, "Spirit": 178, "Speed": 154},
+        "ataques": {
+            "ataque_base": {"nome": "Garra de Nazar", "elemento": "Trevas", "descricao": "Corrói tudo o que toca com sua garra dourada."},
+            "ataque_special": {"nome": "Dor Fantasma", "elemento": "Trevas", "descricao": "Maldiz o oponente com uma névoa que consome seus dados."},
+        },
+        "proxima_evolucao": "Nível Máximo Alcançado", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    # --- LINHA MUSHMON / PINOCCHIMON (Madeira/Planta) ---
+    "Mushmon": {
+        "nivel": "Rookie", "atributo": "Virus", "elemento_principal": "Madeira (Wood)",
+        "status_base": {"HP": 98, "MP": 113, "Attack": 68, "Defense": 61, "Spirit": 66, "Speed": 61},
+        "ataques": {
+            "ataque_base": {"nome": "Soco de Cogumelo", "elemento": "Físico", "descricao": "Um soco rápido com cabeça de cogumelo."},
+            "ataque_special": {"nome": "Bomba de Esporos", "elemento": "Madeira/Veneno", "descricao": "Dispara esporos venenosos que causam paralisia."}
+        },
+        "proxima_evolucao": "Woodmon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Woodmon": {
+        "nivel": "Champion", "atributo": "Virus", "elemento_principal": "Madeira (Wood)",
+        "status_base": {"HP": 169, "MP": 139, "Attack": 100, "Defense": 114, "Spirit": 79, "Speed": 62},
+        "ataques": {
+            "ataque_base": {"nome": "Golpe de Tronco", "elemento": "Madeira", "descricao": "Usa seus braços de madeira para esmagar."},
+            "ataque_special": {"nome": "Dreno de Seiva", "elemento": "Madeira", "descricao": "Suga a energia vital do inimigo para se curar."}
+        },
+        "proxima_evolucao": "Jyureimon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Jyureimon": {
+        "nivel": "Ultimate", "atributo": "Virus", "elemento_principal": "Madeira (Wood)",
+        "status_base": {"HP": 218, "MP": 204, "Attack": 118, "Defense": 131, "Spirit": 110, "Speed": 81},
+        "ataques": {
+            "ataque_base": {"nome": "Ataque de Raiz", "elemento": "Madeira", "descricao": "Raízes brotam do chão para prender o alvo."},
+            "ataque_special": {"nome": "Semente de Cereja", "elemento": "Madeira", "descricao": "Dispara ilusões explosivas em formato de frutos."},
+        },
+        "proxima_evolucao": "Pinocchimon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Pinocchimon": {
+        "nivel": "Mega", "atributo": "Virus", "elemento_principal": "Madeira (Wood)",
+        "status_base": {"HP": 255, "MP": 288, "Attack": 154, "Defense": 147, "Spirit": 135, "Speed": 136},
+        "ataques": {
+            "ataque_base": {"nome": "Nariz de Broca", "elemento": "Físico", "descricao": "Ataca girando seu nariz como uma broca."},
+            "ataque_special": {"nome": "Martelo de Bala", "elemento": "Madeira/Pólvora", "descricao": "Dispara pólvora do seu martelo gigante em uma grande explosão."}
+        },
+        "proxima_evolucao": "Nível Máximo Alcançado", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    # --- LINHA PATAMON / ANGELICAL (Sagrado) ---
+    "Patamon": {
+        "nivel": "Rookie", "atributo": "Data", "elemento_principal": "Sagrado (Holy)",
+        "status_base": {"HP": 100, "MP": 115, "Attack": 65, "Defense": 58, "Spirit": 70, "Speed": 64},
+        "ataques": {
+            "ataque_base": {"nome": "Tapa de Orelha", "elemento": "Físico", "descricao": "Gira batendo com suas grandes orelhas."},
+            "ataque_special": {"nome": "Disparo de Bolha", "elemento": "Vento/Sagrado", "descricao": "Cospe uma esfera de ar comprimido sagrado."}
+        },
+        "proxima_evolucao": "Piddomon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Piddomon": {
+        "nivel": "Champion", "atributo": "Vaccine", "elemento_principal": "Sagrado (Holy)",
+        "status_base": {"HP": 152, "MP": 170, "Attack": 98, "Defense": 85, "Spirit": 103, "Speed": 96},
+        "ataques": {
+            "ataque_base": {"nome": "Bastão de Fogo", "elemento": "Físico/Fogo", "descricao": "Ataca usando um bastão envolto em chamas."},
+            "ataque_special": {"nome": "Apollo Tornado", "elemento": "Fogo/Sagrado", "descricao": "Invoca um meteoro ou tornado de chamas divinas."}
+        },
+        "proxima_evolucao": "Piximon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Piximon": {
+        "nivel": "Ultimate", "atributo": "Data", "elemento_principal": "Sagrado (Holy)",
+        "status_base": {"HP": 195, "MP": 255, "Attack": 105, "Defense": 98, "Spirit": 138, "Speed": 141},
+        "ataques": {
+            "ataque_base": {"nome": "Cauda de Fada", "elemento": "Físico", "descricao": "Ataque rápido usando seu corpo pequeno."},
+            "ataque_special": {"nome": "Bomba de Bit", "elemento": "Sagrado", "descricao": "Lança um vírus de computador condensado em uma bomba mágica."}
+        },
+        "proxima_evolucao": "MarineAngemon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "MarineAngemon": {
+        "nivel": "Mega", "atributo": "Vaccine", "elemento_principal": "Sagrado (Holy)",
+        "status_base": {"HP": 233, "MP": 340, "Attack": 121, "Defense": 125, "Spirit": 172, "Speed": 160},
+        "ataques": {
+            "ataque_base": {"nome": "Flecha de Amor", "elemento": "Sagrado", "descricao": "Dispara corações que quebram a vontade de lutar."},

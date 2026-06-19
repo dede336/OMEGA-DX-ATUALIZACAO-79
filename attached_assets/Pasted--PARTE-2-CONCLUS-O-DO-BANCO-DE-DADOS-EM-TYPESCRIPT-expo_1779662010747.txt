@@ -1,0 +1,108 @@
+// === PARTE 2: CONCLUSÃO DO BANCO DE DADOS EM TYPESCRIPT ===
+
+export const digimonDatabaseParte2: Record<string, any> = {
+    // --- LINHA KOKUWAMON (Máquina / Inseto Elétrico) ---
+    "Kokuwamon": {
+        nivel: "Rookie", atributo: "Data", elemento_principal: "Máquina",
+        status_base: { HP: 98, MP: 110, Attack: 74, Defense: 68, Spirit: 62, Speed: 60 },
+        ataques: {
+            ataque_base: { nome: "Choque de Garra", elemento: "Máquina", descricao: "Prensa o inimigo com garras descarregando 100 volts." },
+            ataque_special: { nome: "Eletro Choque", elemento: "Máquina", descricao: "Dispara uma onda de eletricidade estática pelas antenas." }
+        },
+        proxima_evolucao: "Kuwagamon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Kuwagamon": {
+        nivel: "Champion", atributo: "Virus", elemento_principal: "Vento",
+        status_base: { HP: 168, MP: 135, Attack: 116, Defense: 92, Spirit: 70, Speed: 96 },
+        ataques: {
+            ataque_base: { nome: "Giro de Foice", elemento: "Vento", descricao: "Ataca voando em alta velocidade usando suas pinças head-on." },
+            ataque_special: { nome: "Scissor Arms", elemento: "Vento", descricao: "Esmaga a cabeça do inimigo com suas mandíbulas gigantes." }
+        },
+        proxima_evolucao: "Okuwamon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Okuwamon": {
+        nivel: "Ultimate", atributo: "Virus", elemento_principal: "Vento",
+        status_base: { HP: 220, MP: 185, Attack: 148, Defense: 128, Spirit: 90, Speed: 115 },
+        ataques: {
+            ataque_base: { nome: "Corte Duplo", elemento: "Vento", descricao: "Dilacera os dados inimigos usando suas pernas afiadas." },
+            ataque_special: { nome: "Double Scissor", elemento: "Vento", descricao: "Gera uma onda de vácuo cortante capaz de quebrar diamantes." }
+        },
+        proxima_evolucao: "GranKuwagamon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "GranKuwagamon": {
+        nivel: "Mega", atributo: "Virus", elemento_principal: "Vento",
+        status_base: { HP: 275, MP: 240, Attack: 186, Defense: 154, Spirit: 118, Speed: 146 },
+        ataques: {
+            ataque_base: { nome: "Corte de Dimensão", elemento: "Vento", descricao: "Um ataque com garras que distorce o próprio espaço ao redor." },
+            ataque_special: { nome: "Zone Black", elemento: "Vento", descricao: "Uma investida total liberando uma energia destrutiva escura." }
+        },
+        proxima_evolucao: "Nível Máximo Alcançado", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    // --- LINHA TENTOMON (Trovão / Inseto Puro) ---
+    "Tentomon": {
+        nivel: "Rookie", atributo: "Vaccine", elemento_principal: "Trovão",
+        status_base: { HP: 94, MP: 122, Attack: 66, Defense: 64, Spirit: 76, Speed: 70 },
+        ataques: {
+            ataque_base: { nome: "Ataque de Asa", elemento: "Trovão", descricao: "Bate as asas rapidamente gerando estática." },
+            ataque_special: { nome: "Petit Thunder", elemento: "Trovão", descricao: "Dispara uma pequena centelha de eletricidade de suas antenas." }
+        },
+        proxima_evolucao: "Kabuterimon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Kabuterimon": {
+        nivel: "Champion", atributo: "Vaccine", elemento_principal: "Trovão",
+        status_base: { HP: 172, MP: 150, Attack: 108, Defense: 114, Spirit: 84, Speed: 88 },
+        ataques: {
+            ataque_base: { nome: "Chifre de Besouro", elemento: "Trovão", descricao: "Uma forte cabeçada usando seu chifre super rígido." },
+            ataque_special: { nome: "Mega Blaster", elemento: "Trovão", descricao: "Dispara uma esfera massiva de plasma elétrico azul." }
+        },
+        proxima_evolucao: "AtlurKabuterimon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "AtlurKabuterimon": { // Versão Red (Dawn/Dusk standard)
+        nivel: "Ultimate", atributo: "Vaccine", elemento_principal: "Trovão",
+        status_base: { HP: 224, MP: 200, Attack: 142, Defense: 140, Spirit: 110, Speed: 104 },
+        ataques: {
+            ataque_base: { nome: "Investida Real", elemento: "Trovão", descricao: "Investida com o chifre fortalecido pela carcaça de metal." },
+            ataque_special: { nome: "Horn Buster", elemento: "Trovão", descricao: "Crava o chifre no chão e dispara um raio que racha a terra." }
+        },
+        proxima_evolucao: "HerculesKabuterimon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "HerculesKabuterimon": {
+        nivel: "Mega", atributo: "Vaccine", elemento_principal: "Trovão",
+        status_base: { HP: 280, MP: 265, Attack: 182, Defense: 168, Spirit: 135, Speed: 132 },
+        ataques: {
+            ataque_base: { nome: "Pinça Gigante", elemento: "Trovão", descricao: "Prende o oponente arremessando-o na velocidade do som." },
+            ataque_special: { nome: "Giga Blaster", elemento: "Trovão", descricao: "Uma versão aprimorada do Mega Blaster que engole a tela em eletricidade." }
+        },
+        proxima_evolucao: "Nível Máximo Alcançado", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    // --- LINHA TYRANNOMON (Fogo / Dinossauros Clássicos) ---
+    "Tyrannomon": { // Evoluindo de Agumon conforme pedido
+        nivel: "Champion", atributo: "Data", elemento_principal: "Fogo",
+        status_base: { HP: 176, MP: 125, Attack: 114, Defense: 98, Spirit: 72, Speed: 82 },
+        ataques: {
+            ataque_base: { nome: "Corte de Cauda", elemento: "Fogo", descricao: "Bate fortemente usando sua cauda pesada." },
+            ataque_special: { nome: "Fire Breath", elemento: "Fogo", descricao: "Dispara uma rajada contínua de chamas carmesim pela boca." }
+        },
+        proxima_evolucao: "MasterTyrannomon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "MasterTyrannomon": {
+        nivel: "Ultimate", atributo: "Vaccine", elemento_principal: "Fogo",
+        status_base: { HP: 232, MP: 170, Attack: 150, Defense: 124, Spirit: 94, Speed: 106 },
+        ataques: {
+            ataque_base: { nome: "Garra de Mestre", elemento: "Fogo", descricao: "Desfere cortes críticos brutais com suas garras brancas." },
+            ataque_special: { nome: "Master Fire", elemento: "Fogo", descricao: "Cospe uma labareda colossal branca de altíssima temperatura." }
+        },
+        proxima_evolucao: "Gaioumon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Gaioumon": { // Nome corrigido (Gayomon / Samudramon)
+        nivel: "Mega", atributo: "Virus", elemento_principal: "Fogo",
+        status_base: { HP: 288, MP: 230, Attack: 192, Defense: 158, Spirit: 122, Speed: 148 },
+        ataques: {
+            ataque_base: { nome: "Corte de Kikurin", elemento: "Fogo", descricao: "Corta os dados do inimigo usando suas duas espadas curvas." },
+            ataque_special: { nome: "Gaia Reactor", elemento: "Fogo", descricao: "Concentra a energia da atmosfera em um ponto e causa uma explosão atômica." }
+        },
+        proxima_evolucao: "Nível Máximo Alcançado", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    }
+};

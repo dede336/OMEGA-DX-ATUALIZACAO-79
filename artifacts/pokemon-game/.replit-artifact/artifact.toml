@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/pokemon-game/"
+title = "Meu Jogo Pokemon"
+version = "1.0.0"
+id = "artifacts/pokemon-game"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/pokemon-game/" ]
+localPort = 25527
+
+[services.development]
+run = "pnpm --filter @workspace/pokemon-game run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/pokemon-game", "run", "build" ]
+publicDir = "artifacts/pokemon-game/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25527"
+BASE_PATH = "/pokemon-game/"

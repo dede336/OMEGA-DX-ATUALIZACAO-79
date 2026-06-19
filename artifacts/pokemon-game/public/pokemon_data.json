@@ -1,0 +1,1920 @@
+{
+  "treecko": {
+    "name": "Treecko",
+    "types": [
+      "Grass"
+    ],
+    "hp": 40,
+    "atk": 45,
+    "def": 35,
+    "spa": 65,
+    "spd": 55,
+    "spe": 70,
+    "moves": [
+      "Pound",
+      "Leer",
+      "Absorb",
+      "Quick Attack"
+    ],
+    "evolves_to": "grovyle",
+    "evolve_level": 16
+  },
+  "grovyle": {
+    "name": "Grovyle",
+    "types": [
+      "Grass"
+    ],
+    "hp": 50,
+    "atk": 65,
+    "def": 45,
+    "spa": 85,
+    "spd": 65,
+    "spe": 95,
+    "moves": [
+      "Pound",
+      "Leer",
+      "Absorb",
+      "Quick Attack"
+    ],
+    "evolves_to": "sceptile",
+    "evolve_level": 36
+  },
+  "sceptile": {
+    "name": "Sceptile",
+    "types": [
+      "Grass"
+    ],
+    "hp": 70,
+    "atk": 85,
+    "def": 65,
+    "spa": 105,
+    "spd": 85,
+    "spe": 120,
+    "moves": [
+      "Pound",
+      "Leer",
+      "Leaf Blade",
+      "Quick Attack"
+    ]
+  },
+  "torchic": {
+    "name": "Torchic",
+    "types": [
+      "Fire"
+    ],
+    "hp": 45,
+    "atk": 60,
+    "def": 40,
+    "spa": 70,
+    "spd": 50,
+    "spe": 45,
+    "moves": [
+      "Scratch",
+      "Growl",
+      "Ember",
+      "Peck"
+    ],
+    "evolves_to": "combusken",
+    "evolve_level": 16
+  },
+  "combusken": {
+    "name": "Combusken",
+    "types": [
+      "Fire",
+      "Fighting"
+    ],
+    "hp": 60,
+    "atk": 85,
+    "def": 60,
+    "spa": 85,
+    "spd": 60,
+    "spe": 55,
+    "moves": [
+      "Scratch",
+      "Growl",
+      "Ember",
+      "Double Kick"
+    ],
+    "evolves_to": "blaziken",
+    "evolve_level": 36
+  },
+  "blaziken": {
+    "name": "Blaziken",
+    "types": [
+      "Fire",
+      "Fighting"
+    ],
+    "hp": 80,
+    "atk": 120,
+    "def": 70,
+    "spa": 110,
+    "spd": 70,
+    "spe": 80,
+    "moves": [
+      "Scratch",
+      "Growl",
+      "Blaze Kick",
+      "Sky Uppercut"
+    ]
+  },
+  "mudkip": {
+    "name": "Mudkip",
+    "types": [
+      "Water"
+    ],
+    "hp": 50,
+    "atk": 70,
+    "def": 50,
+    "spa": 50,
+    "spd": 50,
+    "spe": 40,
+    "moves": [
+      "Tackle",
+      "Growl",
+      "Water Gun",
+      "Mud-Slap"
+    ],
+    "evolves_to": "marshtomp",
+    "evolve_level": 16
+  },
+  "marshtomp": {
+    "name": "Marshtomp",
+    "types": [
+      "Water",
+      "Ground"
+    ],
+    "hp": 70,
+    "atk": 85,
+    "def": 70,
+    "spa": 60,
+    "spd": 70,
+    "spe": 50,
+    "moves": [
+      "Tackle",
+      "Mud Shot",
+      "Water Gun",
+      "Mud Bomb"
+    ],
+    "evolves_to": "swampert",
+    "evolve_level": 36
+  },
+  "swampert": {
+    "name": "Swampert",
+    "types": [
+      "Water",
+      "Ground"
+    ],
+    "hp": 100,
+    "atk": 110,
+    "def": 90,
+    "spa": 85,
+    "spd": 90,
+    "spe": 60,
+    "moves": [
+      "Tackle",
+      "Muddy Water",
+      "Water Gun",
+      "Hammer Arm"
+    ]
+  },
+  "zigzagoon": {
+    "name": "Zigzagoon",
+    "types": [
+      "Normal"
+    ],
+    "hp": 38,
+    "atk": 30,
+    "def": 41,
+    "spa": 30,
+    "spd": 41,
+    "spe": 60,
+    "moves": [
+      "Tackle",
+      "Growl",
+      "Tail Whip",
+      "Headbutt"
+    ],
+    "evolves_to": "linoone",
+    "evolve_level": 20
+  },
+  "linoone": {
+    "name": "Linoone",
+    "types": [
+      "Normal"
+    ],
+    "hp": 78,
+    "atk": 70,
+    "def": 61,
+    "spa": 50,
+    "spd": 61,
+    "spe": 100,
+    "moves": [
+      "Tackle",
+      "Growl",
+      "Slash",
+      "Extreme Speed"
+    ]
+  },
+  "wurmple": {
+    "name": "Wurmple",
+    "types": [
+      "Bug"
+    ],
+    "hp": 45,
+    "atk": 45,
+    "def": 35,
+    "spa": 20,
+    "spd": 30,
+    "spe": 20,
+    "moves": [
+      "Tackle",
+      "String Shot",
+      "Poison Sting",
+      "Bug Bite"
+    ],
+    "evolves_to": "silcoon",
+    "evolve_level": 7
+  },
+  "silcoon": {
+    "name": "Silcoon",
+    "types": [
+      "Bug"
+    ],
+    "hp": 50,
+    "atk": 35,
+    "def": 55,
+    "spa": 25,
+    "spd": 25,
+    "spe": 15,
+    "moves": [
+      "Harden",
+      "Tackle"
+    ],
+    "evolves_to": "beautifly",
+    "evolve_level": 10
+  },
+  "beautifly": {
+    "name": "Beautifly",
+    "types": [
+      "Bug",
+      "Flying"
+    ],
+    "hp": 60,
+    "atk": 70,
+    "def": 50,
+    "spa": 90,
+    "spd": 50,
+    "spe": 65,
+    "moves": [
+      "Absorb",
+      "Stun Spore",
+      "Morning Sun",
+      "Air Cutter"
+    ]
+  },
+  "cascoon": {
+    "name": "Cascoon",
+    "types": [
+      "Bug"
+    ],
+    "hp": 50,
+    "atk": 35,
+    "def": 55,
+    "spa": 25,
+    "spd": 25,
+    "spe": 15,
+    "moves": [
+      "Harden",
+      "Tackle"
+    ],
+    "evolves_to": "dustox",
+    "evolve_level": 10
+  },
+  "dustox": {
+    "name": "Dustox",
+    "types": [
+      "Bug",
+      "Poison"
+    ],
+    "hp": 60,
+    "atk": 50,
+    "def": 70,
+    "spa": 50,
+    "spd": 90,
+    "spe": 65,
+    "moves": [
+      "Confusion",
+      "Gust",
+      "Moonlight",
+      "Toxic"
+    ]
+  },
+  "lotad": {
+    "name": "Lotad",
+    "types": [
+      "Water",
+      "Grass"
+    ],
+    "hp": 40,
+    "atk": 30,
+    "def": 30,
+    "spa": 40,
+    "spd": 50,
+    "spe": 30,
+    "moves": [
+      "Astonish",
+      "Growl",
+      "Absorb",
+      "Nature Power"
+    ],
+    "evolves_to": "lombre",
+    "evolve_level": 14
+  },
+  "lombre": {
+    "name": "Lombre",
+    "types": [
+      "Water",
+      "Grass"
+    ],
+    "hp": 60,
+    "atk": 50,
+    "def": 50,
+    "spa": 60,
+    "spd": 70,
+    "spe": 50,
+    "moves": [
+      "Astonish",
+      "Growl",
+      "Absorb",
+      "Fake Out"
+    ],
+    "evolves_to": "ludicolo",
+    "evolve_level": null
+  },
+  "ludicolo": {
+    "name": "Ludicolo",
+    "types": [
+      "Water",
+      "Grass"
+    ],
+    "hp": 80,
+    "atk": 70,
+    "def": 70,
+    "spa": 90,
+    "spd": 100,
+    "spe": 70,
+    "moves": [
+      "Astonish",
+      "Mega Drain",
+      "Surf",
+      "Hyper Beam"
+    ]
+  },
+  "seedot": {
+    "name": "Seedot",
+    "types": [
+      "Grass"
+    ],
+    "hp": 40,
+    "atk": 40,
+    "def": 50,
+    "spa": 30,
+    "spd": 30,
+    "spe": 30,
+    "moves": [
+      "Bide",
+      "Harden",
+      "Growth",
+      "Nature Power"
+    ],
+    "evolves_to": "nuzleaf",
+    "evolve_level": 14
+  },
+  "nuzleaf": {
+    "name": "Nuzleaf",
+    "types": [
+      "Grass",
+      "Dark"
+    ],
+    "hp": 60,
+    "atk": 70,
+    "def": 40,
+    "spa": 60,
+    "spd": 40,
+    "spe": 60,
+    "moves": [
+      "Razor Leaf",
+      "Extrasensory",
+      "Swagger",
+      "Leaf Blade"
+    ],
+    "evolves_to": "shiftry",
+    "evolve_level": null
+  },
+  "shiftry": {
+    "name": "Shiftry",
+    "types": [
+      "Grass",
+      "Dark"
+    ],
+    "hp": 90,
+    "atk": 100,
+    "def": 60,
+    "spa": 90,
+    "spd": 60,
+    "spe": 80,
+    "moves": [
+      "Razor Leaf",
+      "Extrasensory",
+      "Fake Out",
+      "Leaf Storm"
+    ]
+  },
+  "taillow": {
+    "name": "Taillow",
+    "types": [
+      "Normal",
+      "Flying"
+    ],
+    "hp": 40,
+    "atk": 55,
+    "def": 30,
+    "spa": 30,
+    "spd": 30,
+    "spe": 85,
+    "moves": [
+      "Peck",
+      "Growl",
+      "Focus Energy",
+      "Quick Attack"
+    ],
+    "evolves_to": "swellow",
+    "evolve_level": 22
+  },
+  "swellow": {
+    "name": "Swellow",
+    "types": [
+      "Normal",
+      "Flying"
+    ],
+    "hp": 60,
+    "atk": 85,
+    "def": 60,
+    "spa": 75,
+    "spd": 50,
+    "spe": 125,
+    "moves": [
+      "Peck",
+      "Growl",
+      "Wing Attack",
+      "Aerial Ace"
+    ]
+  },
+  "wingull": {
+    "name": "Wingull",
+    "types": [
+      "Water",
+      "Flying"
+    ],
+    "hp": 40,
+    "atk": 30,
+    "def": 30,
+    "spa": 55,
+    "spd": 30,
+    "spe": 85,
+    "moves": [
+      "Growl",
+      "Water Gun",
+      "Supersonic",
+      "Quick Attack"
+    ],
+    "evolves_to": "pelipper",
+    "evolve_level": 25
+  },
+  "pelipper": {
+    "name": "Pelipper",
+    "types": [
+      "Water",
+      "Flying"
+    ],
+    "hp": 60,
+    "atk": 50,
+    "def": 100,
+    "spa": 85,
+    "spd": 70,
+    "spe": 65,
+    "moves": [
+      "Growl",
+      "Water Gun",
+      "Wing Attack",
+      "Surf"
+    ]
+  },
+  "ralts": {
+    "name": "Ralts",
+    "types": [
+      "Psychic"
+    ],
+    "hp": 28,
+    "atk": 25,
+    "def": 25,
+    "spa": 45,
+    "spd": 35,
+    "spe": 40,
+    "moves": [
+      "Growl",
+      "Confusion",
+      "Double Team",
+      "Teleport"
+    ],
+    "evolves_to": "kirlia",
+    "evolve_level": 20
+  },
+  "kirlia": {
+    "name": "Kirlia",
+    "types": [
+      "Psychic"
+    ],
+    "hp": 38,
+    "atk": 35,
+    "def": 35,
+    "spa": 65,
+    "spd": 55,
+    "spe": 50,
+    "moves": [
+      "Growl",
+      "Confusion",
+      "Double Team",
+      "Calm Mind"
+    ],
+    "evolves_to": "gardevoir",
+    "evolve_level": 30
+  },
+  "gardevoir": {
+    "name": "Gardevoir",
+    "types": [
+      "Psychic"
+    ],
+    "hp": 68,
+    "atk": 65,
+    "def": 65,
+    "spa": 125,
+    "spd": 115,
+    "spe": 80,
+    "moves": [
+      "Growl",
+      "Confusion",
+      "Calm Mind",
+      "Psychic"
+    ]
+  },
+  "surskit": {
+    "name": "Surskit",
+    "types": [
+      "Bug",
+      "Water"
+    ],
+    "hp": 40,
+    "atk": 30,
+    "def": 32,
+    "spa": 50,
+    "spd": 52,
+    "spe": 65,
+    "moves": [
+      "Bubble",
+      "Quick Attack",
+      "Sweet Scent",
+      "Water Sport"
+    ],
+    "evolves_to": "masquerain",
+    "evolve_level": 22
+  },
+  "masquerain": {
+    "name": "Masquerain",
+    "types": [
+      "Bug",
+      "Flying"
+    ],
+    "hp": 70,
+    "atk": 60,
+    "def": 62,
+    "spa": 80,
+    "spd": 82,
+    "spe": 60,
+    "moves": [
+      "Bubble",
+      "Quick Attack",
+      "Sweet Scent",
+      "Air Cutter"
+    ]
+  },
+  "shroomish": {
+    "name": "Shroomish",
+    "types": [
+      "Grass"
+    ],
+    "hp": 60,
+    "atk": 40,
+    "def": 60,
+    "spa": 40,
+    "spd": 60,
+    "spe": 35,
+    "moves": [
+      "Absorb",
+      "Tackle",
+      "Stun Spore",
+      "Leech Seed"
+    ],
+    "evolves_to": "breloom",
+    "evolve_level": 23
+  },
+  "breloom": {
+    "name": "Breloom",
+    "types": [
+      "Grass",
+      "Fighting"
+    ],
+    "hp": 60,
+    "atk": 130,
+    "def": 80,
+    "spa": 60,
+    "spd": 60,
+    "spe": 70,
+    "moves": [
+      "Absorb",
+      "Tackle",
+      "Mach Punch",
+      "Sky Uppercut"
+    ]
+  },
+  "poochyena": {
+    "name": "Poochyena",
+    "types": [
+      "Dark"
+    ],
+    "hp": 35,
+    "atk": 55,
+    "def": 35,
+    "spa": 30,
+    "spd": 30,
+    "spe": 35,
+    "moves": [
+      "Tackle",
+      "Howl",
+      "Bite",
+      "Sand Attack"
+    ],
+    "evolves_to": "mightyena",
+    "evolve_level": 18
+  },
+  "mightyena": {
+    "name": "Mightyena",
+    "types": [
+      "Dark"
+    ],
+    "hp": 70,
+    "atk": 90,
+    "def": 70,
+    "spa": 60,
+    "spd": 60,
+    "spe": 70,
+    "moves": [
+      "Tackle",
+      "Howl",
+      "Bite",
+      "Roar"
+    ]
+  },
+  "aron": {
+    "name": "Aron",
+    "types": [
+      "Steel",
+      "Rock"
+    ],
+    "hp": 50,
+    "atk": 70,
+    "def": 100,
+    "spa": 40,
+    "spd": 40,
+    "spe": 30,
+    "moves": [
+      "Tackle",
+      "Harden",
+      "Mud-Slap",
+      "Headbutt"
+    ],
+    "evolves_to": "lairon",
+    "evolve_level": 32
+  },
+  "lairon": {
+    "name": "Lairon",
+    "types": [
+      "Steel",
+      "Rock"
+    ],
+    "hp": 60,
+    "atk": 90,
+    "def": 140,
+    "spa": 50,
+    "spd": 50,
+    "spe": 40,
+    "moves": [
+      "Tackle",
+      "Harden",
+      "Metal Claw",
+      "Iron Defense"
+    ],
+    "evolves_to": "aggron",
+    "evolve_level": 42
+  },
+  "aggron": {
+    "name": "Aggron",
+    "types": [
+      "Steel",
+      "Rock"
+    ],
+    "hp": 70,
+    "atk": 110,
+    "def": 180,
+    "spa": 60,
+    "spd": 60,
+    "spe": 50,
+    "moves": [
+      "Tackle",
+      "Iron Tail",
+      "Metal Claw",
+      "Heavy Slam"
+    ]
+  },
+  "electrike": {
+    "name": "Electrike",
+    "types": [
+      "Electric"
+    ],
+    "hp": 40,
+    "atk": 45,
+    "def": 40,
+    "spa": 65,
+    "spd": 40,
+    "spe": 65,
+    "moves": [
+      "Tackle",
+      "Thunder Wave",
+      "Spark",
+      "Quick Attack"
+    ],
+    "evolves_to": "manectric",
+    "evolve_level": 26
+  },
+  "manectric": {
+    "name": "Manectric",
+    "types": [
+      "Electric"
+    ],
+    "hp": 70,
+    "atk": 75,
+    "def": 60,
+    "spa": 105,
+    "spd": 60,
+    "spe": 105,
+    "moves": [
+      "Tackle",
+      "Thunder Wave",
+      "Thunderbolt",
+      "Quick Attack"
+    ]
+  },
+  "numel": {
+    "name": "Numel",
+    "types": [
+      "Fire",
+      "Ground"
+    ],
+    "hp": 60,
+    "atk": 60,
+    "def": 40,
+    "spa": 65,
+    "spd": 45,
+    "spe": 35,
+    "moves": [
+      "Tackle",
+      "Growl",
+      "Ember",
+      "Magnitude"
+    ],
+    "evolves_to": "camerupt",
+    "evolve_level": 33
+  },
+  "camerupt": {
+    "name": "Camerupt",
+    "types": [
+      "Fire",
+      "Ground"
+    ],
+    "hp": 70,
+    "atk": 100,
+    "def": 70,
+    "spa": 105,
+    "spd": 75,
+    "spe": 40,
+    "moves": [
+      "Tackle",
+      "Ember",
+      "Magnitude",
+      "Eruption"
+    ]
+  },
+  "spinda": {
+    "name": "Spinda",
+    "types": [
+      "Normal"
+    ],
+    "hp": 60,
+    "atk": 60,
+    "def": 60,
+    "spa": 60,
+    "spd": 60,
+    "spe": 60,
+    "moves": [
+      "Tackle",
+      "Uproar",
+      "Faint Attack",
+      "Dizzy Punch"
+    ]
+  },
+  "absol": {
+    "name": "Absol",
+    "types": [
+      "Dark"
+    ],
+    "hp": 65,
+    "atk": 130,
+    "def": 60,
+    "spa": 75,
+    "spd": 60,
+    "spe": 75,
+    "moves": [
+      "Scratch",
+      "Leer",
+      "Bite",
+      "Razor Wind"
+    ]
+  },
+  "trapinch": {
+    "name": "Trapinch",
+    "types": [
+      "Ground"
+    ],
+    "hp": 45,
+    "atk": 100,
+    "def": 45,
+    "spa": 45,
+    "spd": 45,
+    "spe": 10,
+    "moves": [
+      "Bite",
+      "Sand Attack",
+      "Faint Attack",
+      "Dig"
+    ],
+    "evolves_to": "vibrava",
+    "evolve_level": 35
+  },
+  "vibrava": {
+    "name": "Vibrava",
+    "types": [
+      "Ground",
+      "Dragon"
+    ],
+    "hp": 50,
+    "atk": 70,
+    "def": 50,
+    "spa": 50,
+    "spd": 50,
+    "spe": 70,
+    "moves": [
+      "Bite",
+      "Dragon Breath",
+      "Sand Attack",
+      "Faint Attack"
+    ],
+    "evolves_to": "flygon",
+    "evolve_level": 45
+  },
+  "flygon": {
+    "name": "Flygon",
+    "types": [
+      "Ground",
+      "Dragon"
+    ],
+    "hp": 80,
+    "atk": 100,
+    "def": 80,
+    "spa": 80,
+    "spd": 80,
+    "spe": 100,
+    "moves": [
+      "Dragon Claw",
+      "Dragon Breath",
+      "Hyper Voice",
+      "Earthquake"
+    ]
+  },
+  "swablu": {
+    "name": "Swablu",
+    "types": [
+      "Normal",
+      "Flying"
+    ],
+    "hp": 45,
+    "atk": 40,
+    "def": 60,
+    "spa": 40,
+    "spd": 75,
+    "spe": 50,
+    "moves": [
+      "Peck",
+      "Growl",
+      "Astonish",
+      "Sing"
+    ],
+    "evolves_to": "altaria",
+    "evolve_level": 35
+  },
+  "altaria": {
+    "name": "Altaria",
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "hp": 75,
+    "atk": 70,
+    "def": 90,
+    "spa": 70,
+    "spd": 105,
+    "spe": 80,
+    "moves": [
+      "Peck",
+      "Growl",
+      "Dragon Breath",
+      "Dragon Dance"
+    ]
+  },
+  "zangoose": {
+    "name": "Zangoose",
+    "types": [
+      "Normal"
+    ],
+    "hp": 73,
+    "atk": 115,
+    "def": 60,
+    "spa": 60,
+    "spd": 60,
+    "spe": 90,
+    "moves": [
+      "Scratch",
+      "Leer",
+      "Quick Attack",
+      "Slash"
+    ]
+  },
+  "seviper": {
+    "name": "Seviper",
+    "types": [
+      "Poison"
+    ],
+    "hp": 73,
+    "atk": 100,
+    "def": 60,
+    "spa": 100,
+    "spd": 60,
+    "spe": 65,
+    "moves": [
+      "Wrap",
+      "Lick",
+      "Bite",
+      "Poison Fang"
+    ]
+  },
+  "lileep": {
+    "name": "Lileep",
+    "types": [
+      "Rock",
+      "Grass"
+    ],
+    "hp": 66,
+    "atk": 41,
+    "def": 77,
+    "spa": 61,
+    "spd": 87,
+    "spe": 23,
+    "moves": [
+      "Astonish",
+      "Constrict",
+      "Acid",
+      "Ingrain"
+    ],
+    "evolves_to": "cradily",
+    "evolve_level": 40
+  },
+  "cradily": {
+    "name": "Cradily",
+    "types": [
+      "Rock",
+      "Grass"
+    ],
+    "hp": 86,
+    "atk": 81,
+    "def": 97,
+    "spa": 81,
+    "spd": 107,
+    "spe": 43,
+    "moves": [
+      "Astonish",
+      "Constrict",
+      "Acid",
+      "Amnesia"
+    ]
+  },
+  "anorith": {
+    "name": "Anorith",
+    "types": [
+      "Rock",
+      "Bug"
+    ],
+    "hp": 45,
+    "atk": 95,
+    "def": 50,
+    "spa": 40,
+    "spd": 50,
+    "spe": 75,
+    "moves": [
+      "Scratch",
+      "Harden",
+      "Mud Sport",
+      "Water Gun"
+    ],
+    "evolves_to": "armaldo",
+    "evolve_level": 40
+  },
+  "armaldo": {
+    "name": "Armaldo",
+    "types": [
+      "Rock",
+      "Bug"
+    ],
+    "hp": 75,
+    "atk": 125,
+    "def": 100,
+    "spa": 70,
+    "spd": 80,
+    "spe": 45,
+    "moves": [
+      "Scratch",
+      "Harden",
+      "Cut",
+      "Rock Blast"
+    ]
+  },
+  "feebas": {
+    "name": "Feebas",
+    "types": [
+      "Water"
+    ],
+    "hp": 20,
+    "atk": 15,
+    "def": 20,
+    "spa": 10,
+    "spd": 55,
+    "spe": 80,
+    "moves": [
+      "Splash",
+      "Tackle",
+      "Flail"
+    ],
+    "evolves_to": "milotic",
+    "evolve_level": null
+  },
+  "milotic": {
+    "name": "Milotic",
+    "types": [
+      "Water"
+    ],
+    "hp": 95,
+    "atk": 60,
+    "def": 79,
+    "spa": 100,
+    "spd": 125,
+    "spe": 81,
+    "moves": [
+      "Wrap",
+      "Water Gun",
+      "Twister",
+      "Recover"
+    ]
+  },
+  "castform": {
+    "name": "Castform",
+    "types": [
+      "Normal"
+    ],
+    "hp": 70,
+    "atk": 70,
+    "def": 70,
+    "spa": 70,
+    "spd": 70,
+    "spe": 70,
+    "moves": [
+      "Tackle",
+      "Water Gun",
+      "Ember",
+      "Powder Snow"
+    ]
+  },
+  "kecleon": {
+    "name": "Kecleon",
+    "types": [
+      "Normal"
+    ],
+    "hp": 60,
+    "atk": 90,
+    "def": 70,
+    "spa": 60,
+    "spd": 120,
+    "spe": 40,
+    "moves": [
+      "Thief",
+      "Tail Whip",
+      "Astonish",
+      "Lick"
+    ]
+  },
+  "shuppet": {
+    "name": "Shuppet",
+    "types": [
+      "Ghost"
+    ],
+    "hp": 44,
+    "atk": 75,
+    "def": 35,
+    "spa": 63,
+    "spd": 33,
+    "spe": 45,
+    "moves": [
+      "Knock Off",
+      "Screech",
+      "Night Shade",
+      "Curse"
+    ],
+    "evolves_to": "banette",
+    "evolve_level": 37
+  },
+  "banette": {
+    "name": "Banette",
+    "types": [
+      "Ghost"
+    ],
+    "hp": 64,
+    "atk": 115,
+    "def": 65,
+    "spa": 83,
+    "spd": 63,
+    "spe": 65,
+    "moves": [
+      "Knock Off",
+      "Screech",
+      "Night Shade",
+      "Shadow Ball"
+    ]
+  },
+  "duskull": {
+    "name": "Duskull",
+    "types": [
+      "Ghost"
+    ],
+    "hp": 20,
+    "atk": 40,
+    "def": 90,
+    "spa": 30,
+    "spd": 90,
+    "spe": 25,
+    "moves": [
+      "Leer",
+      "Night Shade",
+      "Disable",
+      "Foresight"
+    ],
+    "evolves_to": "dusclops",
+    "evolve_level": 37
+  },
+  "dusclops": {
+    "name": "Dusclops",
+    "types": [
+      "Ghost"
+    ],
+    "hp": 40,
+    "atk": 70,
+    "def": 130,
+    "spa": 60,
+    "spd": 130,
+    "spe": 25,
+    "moves": [
+      "Leer",
+      "Night Shade",
+      "Disable",
+      "Shadow Punch"
+    ]
+  },
+  "tropius": {
+    "name": "Tropius",
+    "types": [
+      "Grass",
+      "Flying"
+    ],
+    "hp": 99,
+    "atk": 68,
+    "def": 83,
+    "spa": 72,
+    "spd": 87,
+    "spe": 51,
+    "moves": [
+      "Leer",
+      "Gust",
+      "Razor Leaf",
+      "Synthesis"
+    ]
+  },
+  "wynaut": {
+    "name": "Wynaut",
+    "types": [
+      "Psychic"
+    ],
+    "hp": 95,
+    "atk": 23,
+    "def": 48,
+    "spa": 23,
+    "spd": 48,
+    "spe": 23,
+    "moves": [
+      "Splash",
+      "Charm",
+      "Encore",
+      "Counter"
+    ],
+    "evolves_to": "wobbuffet",
+    "evolve_level": 15
+  },
+  "snorunt": {
+    "name": "Snorunt",
+    "types": [
+      "Ice"
+    ],
+    "hp": 50,
+    "atk": 50,
+    "def": 50,
+    "spa": 50,
+    "spd": 50,
+    "spe": 50,
+    "moves": [
+      "Powder Snow",
+      "Leer",
+      "Double Team",
+      "Bite"
+    ],
+    "evolves_to": "glalie",
+    "evolve_level": 42
+  },
+  "glalie": {
+    "name": "Glalie",
+    "types": [
+      "Ice"
+    ],
+    "hp": 80,
+    "atk": 80,
+    "def": 80,
+    "spa": 80,
+    "spd": 80,
+    "spe": 80,
+    "moves": [
+      "Powder Snow",
+      "Leer",
+      "Ice Beam",
+      "Crunch"
+    ]
+  },
+  "spheal": {
+    "name": "Spheal",
+    "types": [
+      "Ice",
+      "Water"
+    ],
+    "hp": 70,
+    "atk": 40,
+    "def": 50,
+    "spa": 55,
+    "spd": 50,
+    "spe": 25,
+    "moves": [
+      "Powder Snow",
+      "Growl",
+      "Water Gun",
+      "Rollout"
+    ],
+    "evolves_to": "sealeo",
+    "evolve_level": 32
+  },
+  "sealeo": {
+    "name": "Sealeo",
+    "types": [
+      "Ice",
+      "Water"
+    ],
+    "hp": 90,
+    "atk": 60,
+    "def": 70,
+    "spa": 75,
+    "spd": 70,
+    "spe": 45,
+    "moves": [
+      "Powder Snow",
+      "Growl",
+      "Water Gun",
+      "Ice Ball"
+    ],
+    "evolves_to": "walrein",
+    "evolve_level": 44
+  },
+  "walrein": {
+    "name": "Walrein",
+    "types": [
+      "Ice",
+      "Water"
+    ],
+    "hp": 110,
+    "atk": 80,
+    "def": 90,
+    "spa": 95,
+    "spd": 90,
+    "spe": 65,
+    "moves": [
+      "Powder Snow",
+      "Growl",
+      "Blizzard",
+      "Surf"
+    ]
+  },
+  "relicanth": {
+    "name": "Relicanth",
+    "types": [
+      "Water",
+      "Rock"
+    ],
+    "hp": 100,
+    "atk": 90,
+    "def": 130,
+    "spa": 45,
+    "spd": 65,
+    "spe": 55,
+    "moves": [
+      "Tackle",
+      "Harden",
+      "Water Gun",
+      "Rock Tomb"
+    ]
+  },
+  "luvdisc": {
+    "name": "Luvdisc",
+    "types": [
+      "Water"
+    ],
+    "hp": 43,
+    "atk": 30,
+    "def": 55,
+    "spa": 40,
+    "spd": 65,
+    "spe": 97,
+    "moves": [
+      "Tackle",
+      "Charm",
+      "Water Gun",
+      "Sweet Kiss"
+    ]
+  },
+  "bagon": {
+    "name": "Bagon",
+    "types": [
+      "Dragon"
+    ],
+    "hp": 45,
+    "atk": 75,
+    "def": 60,
+    "spa": 40,
+    "spd": 30,
+    "spe": 50,
+    "moves": [
+      "Rage",
+      "Bite",
+      "Headbutt",
+      "Dragon Breath"
+    ],
+    "evolves_to": "shelgon",
+    "evolve_level": 30
+  },
+  "shelgon": {
+    "name": "Shelgon",
+    "types": [
+      "Dragon"
+    ],
+    "hp": 65,
+    "atk": 95,
+    "def": 100,
+    "spa": 60,
+    "spd": 50,
+    "spe": 50,
+    "moves": [
+      "Rage",
+      "Bite",
+      "Headbutt",
+      "Dragon Breath"
+    ],
+    "evolves_to": "salamence",
+    "evolve_level": 50
+  },
+  "salamence": {
+    "name": "Salamence",
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "hp": 95,
+    "atk": 135,
+    "def": 80,
+    "spa": 110,
+    "spd": 80,
+    "spe": 100,
+    "moves": [
+      "Dragon Claw",
+      "Dragon Breath",
+      "Fly",
+      "Hyper Beam"
+    ]
+  },
+  "beldum": {
+    "name": "Beldum",
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "hp": 40,
+    "atk": 55,
+    "def": 80,
+    "spa": 35,
+    "spd": 60,
+    "spe": 30,
+    "moves": [
+      "Take Down"
+    ],
+    "evolves_to": "metang",
+    "evolve_level": 20
+  },
+  "metang": {
+    "name": "Metang",
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "hp": 60,
+    "atk": 75,
+    "def": 100,
+    "spa": 55,
+    "spd": 80,
+    "spe": 50,
+    "moves": [
+      "Take Down",
+      "Confusion",
+      "Metal Claw",
+      "Psychic"
+    ],
+    "evolves_to": "metagross",
+    "evolve_level": 45
+  },
+  "metagross": {
+    "name": "Metagross",
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "hp": 80,
+    "atk": 135,
+    "def": 130,
+    "spa": 95,
+    "spd": 90,
+    "spe": 70,
+    "moves": [
+      "Take Down",
+      "Confusion",
+      "Meteor Mash",
+      "Hyper Beam"
+    ]
+  },
+  "regirock": {
+    "name": "Regirock",
+    "types": [
+      "Rock"
+    ],
+    "hp": 80,
+    "atk": 100,
+    "def": 200,
+    "spa": 50,
+    "spd": 100,
+    "spe": 50,
+    "moves": [
+      "Explosion",
+      "Rock Throw",
+      "Curse",
+      "Superpower"
+    ]
+  },
+  "regice": {
+    "name": "Regice",
+    "types": [
+      "Ice"
+    ],
+    "hp": 80,
+    "atk": 50,
+    "def": 100,
+    "spa": 100,
+    "spd": 200,
+    "spe": 50,
+    "moves": [
+      "Explosion",
+      "Icy Wind",
+      "Curse",
+      "Superpower"
+    ]
+  },
+  "registeel": {
+    "name": "Registeel",
+    "types": [
+      "Steel"
+    ],
+    "hp": 80,
+    "atk": 75,
+    "def": 150,
+    "spa": 75,
+    "spd": 150,
+    "spe": 50,
+    "moves": [
+      "Explosion",
+      "Metal Claw",
+      "Curse",
+      "Superpower"
+    ]
+  },
+  "latias": {
+    "name": "Latias",
+    "types": [
+      "Dragon",
+      "Psychic"
+    ],
+    "hp": 80,
+    "atk": 80,
+    "def": 90,
+    "spa": 110,
+    "spd": 130,
+    "spe": 110,
+    "moves": [
+      "Psywave",
+      "Safeguard",
+      "Dragon Breath",
+      "Mist Ball"
+    ]
+  },
+  "latios": {
+    "name": "Latios",
+    "types": [
+      "Dragon",
+      "Psychic"
+    ],
+    "hp": 80,
+    "atk": 90,
+    "def": 80,
+    "spa": 130,
+    "spd": 110,
+    "spe": 110,
+    "moves": [
+      "Psywave",
+      "Safeguard",
+      "Dragon Breath",
+      "Luster Purge"
+    ]
+  },
+  "kyogre": {
+    "name": "Kyogre",
+    "types": [
+      "Water"
+    ],
+    "hp": 100,
+    "atk": 100,
+    "def": 90,
+    "spa": 150,
+    "spd": 140,
+    "spe": 90,
+    "moves": [
+      "Water Pulse",
+      "Scary Face",
+      "Ancient Power",
+      "Origin Pulse"
+    ]
+  },
+  "groudon": {
+    "name": "Groudon",
+    "types": [
+      "Ground"
+    ],
+    "hp": 100,
+    "atk": 150,
+    "def": 140,
+    "spa": 100,
+    "spd": 90,
+    "spe": 90,
+    "moves": [
+      "Mud Shot",
+      "Scary Face",
+      "Ancient Power",
+      "Precipice Blades"
+    ]
+  },
+  "rayquaza": {
+    "name": "Rayquaza",
+    "types": [
+      "Dragon",
+      "Flying"
+    ],
+    "hp": 105,
+    "atk": 150,
+    "def": 90,
+    "spa": 150,
+    "spd": 90,
+    "spe": 95,
+    "moves": [
+      "Twister",
+      "Dragon Rage",
+      "Ancient Power",
+      "Dragon Ascent"
+    ]
+  },
+  "jirachi": {
+    "name": "Jirachi",
+    "types": [
+      "Steel",
+      "Psychic"
+    ],
+    "hp": 100,
+    "atk": 100,
+    "def": 100,
+    "spa": 100,
+    "spd": 100,
+    "spe": 100,
+    "moves": [
+      "Wish",
+      "Confusion",
+      "Rest",
+      "Swift"
+    ]
+  },
+  "deoxys": {
+    "name": "Deoxys",
+    "types": [
+      "Psychic"
+    ],
+    "hp": 50,
+    "atk": 150,
+    "def": 50,
+    "spa": 150,
+    "spd": 50,
+    "spe": 150,
+    "moves": [
+      "Leer",
+      "Wrap",
+      "Night Shade",
+      "Teleport"
+    ]
+  },
+  "pikachu": {
+    "name": "Pikachu",
+    "types": [
+      "Electric"
+    ],
+    "hp": 35,
+    "atk": 55,
+    "def": 40,
+    "spa": 50,
+    "spd": 50,
+    "spe": 90,
+    "moves": [
+      "Thunder Shock",
+      "Growl",
+      "Quick Attack",
+      "Thunder Wave"
+    ],
+    "evolves_to": "raichu",
+    "evolve_level": null
+  },
+  "raichu": {
+    "name": "Raichu",
+    "types": [
+      "Electric"
+    ],
+    "hp": 60,
+    "atk": 90,
+    "def": 55,
+    "spa": 90,
+    "spd": 80,
+    "spe": 110,
+    "moves": [
+      "Thunder Shock",
+      "Growl",
+      "Quick Attack",
+      "Thunder"
+    ]
+  },
+  "bulbasaur": {
+    "name": "Bulbasaur",
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "hp": 45,
+    "atk": 49,
+    "def": 49,
+    "spa": 65,
+    "spd": 65,
+    "spe": 45,
+    "moves": [
+      "Tackle",
+      "Growl",
+      "Vine Whip",
+      "Leech Seed"
+    ],
+    "evolves_to": "ivysaur",
+    "evolve_level": 16
+  },
+  "ivysaur": {
+    "name": "Ivysaur",
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "hp": 60,
+    "atk": 62,
+    "def": 63,
+    "spa": 80,
+    "spd": 80,
+    "spe": 60,
+    "moves": [
+      "Tackle",
+      "Growl",
+      "Vine Whip",
+      "Leech Seed"
+    ],
+    "evolves_to": "venusaur",
+    "evolve_level": 32
+  },
+  "venusaur": {
+    "name": "Venusaur",
+    "types": [
+      "Grass",
+      "Poison"
+    ],
+    "hp": 80,
+    "atk": 82,
+    "def": 83,
+    "spa": 100,
+    "spd": 100,
+    "spe": 80,
+    "moves": [
+      "Tackle",
+      "Razor Leaf",
+      "Solar Beam",
+      "Synthesis"
+    ]
+  },
+  "charmander": {
+    "name": "Charmander",
+    "types": [
+      "Fire"
+    ],
+    "hp": 39,
+    "atk": 52,
+    "def": 43,
+    "spa": 60,
+    "spd": 50,
+    "spe": 65,
+    "moves": [
+      "Scratch",
+      "Growl",
+      "Ember",
+      "Metal Claw"
+    ],
+    "evolves_to": "charmeleon",
+    "evolve_level": 16
+  },
+  "charmeleon": {
+    "name": "Charmeleon",
+    "types": [
+      "Fire"
+    ],
+    "hp": 58,
+    "atk": 64,
+    "def": 58,
+    "spa": 80,
+    "spd": 65,
+    "spe": 80,
+    "moves": [
+      "Scratch",
+      "Growl",
+      "Ember",
+      "Slash"
+    ],
+    "evolves_to": "charizard",
+    "evolve_level": 36
+  },
+  "charizard": {
+    "name": "Charizard",
+    "types": [
+      "Fire",
+      "Flying"
+    ],
+    "hp": 78,
+    "atk": 84,
+    "def": 78,
+    "spa": 109,
+    "spd": 85,
+    "spe": 100,
+    "moves": [
+      "Scratch",
+      "Flamethrower",
+      "Air Slash",
+      "Hyper Beam"
+    ]
+  },
+  "squirtle": {
+    "name": "Squirtle",
+    "types": [
+      "Water"
+    ],
+    "hp": 44,
+    "atk": 48,
+    "def": 65,
+    "spa": 50,
+    "spd": 64,
+    "spe": 43,
+    "moves": [
+      "Tackle",
+      "Tail Whip",
+      "Water Gun",
+      "Bubble"
+    ],
+    "evolves_to": "wartortle",
+    "evolve_level": 16
+  },
+  "wartortle": {
+    "name": "Wartortle",
+    "types": [
+      "Water"
+    ],
+    "hp": 59,
+    "atk": 63,
+    "def": 80,
+    "spa": 65,
+    "spd": 80,
+    "spe": 58,
+    "moves": [
+      "Tackle",
+      "Tail Whip",
+      "Water Gun",
+      "Bite"
+    ],
+    "evolves_to": "blastoise",
+    "evolve_level": 36
+  },
+  "blastoise": {
+    "name": "Blastoise",
+    "types": [
+      "Water"
+    ],
+    "hp": 79,
+    "atk": 83,
+    "def": 100,
+    "spa": 85,
+    "spd": 105,
+    "spe": 78,
+    "moves": [
+      "Tackle",
+      "Surf",
+      "Hydro Pump",
+      "Ice Beam"
+    ]
+  }
+}

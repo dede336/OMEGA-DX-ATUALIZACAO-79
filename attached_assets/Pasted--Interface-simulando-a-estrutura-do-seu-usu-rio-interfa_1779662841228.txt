@@ -1,0 +1,73 @@
+// Interface simulando a estrutura do seu usuário
+interface Digimon {
+    nome: string;
+    nivel: string;
+    status_base: Record<string, number>;
+}
+
+interface MensagemCorreio {
+    id: string;
+    titulo: string;
+    resgatado: boolean;
+    digimon_recompensa?: Digimon;
+}
+
+interface Usuario {
+    id: string;
+    username: string;
+    correio: MensagemCorreio[];
+    digibank: Digimon[];
+}
+
+/**
+ * Executa o resgate seguro da recompensa enviada pelo Admin
+ * @param userId ID do usuário que está resgatando
+ * @param mensagemId ID da mensagem de correio recebida
+ * @param database Instância do seu banco de dados ou repositório
+ */
+async function resgatarRecompensaCorreio(userId: string, mensagemId: string, database: any): Promise<string> {
+    // 1. Busca o usuário de forma assíncrona no banco de dados
+    const usuario: Usuario | null = await database.buscarUsuarioPorId(userId);
+    
+    if (!usuario) {
+        throw new Error("Usuário não encontrado.");
+    }
+
+    // 2. Localiza a mensagem correspondente no correio do usuário
+    const mensagem = usuario.correio.find(msg => msg.id === mensagemId);
+
+    if (!mensagem) {
+        return "Mensagem ou recompensa não encontrada no seu correio.";
+    }
+
+    if (mensagem.resgatado) {
+        return "Você já resgatou a recompensa desta mensagem!";
+    }
+
+    // 3. Verifica se existe um Digimon anexado na mensagem
+    const digimonParaEnviar = mensagem.digimon_recompensa;
+    if (!digimonParaEnviar) {
+        return "Esta mensagem não possui um Digimon como recompensa.";
+    }
+
+    // 4. Inicializa o digibank do usuário caso ele não exista por segurança
+    if (!usuario.digibank) {
+        usuario.digibank = [];
+    }
+
+    // 5. Transfere o Digimon para o DigiBank do jogador
+    usuario.digibank.push(digimonParaEnviar);
+    
+    // 6. Marca como resgatado ou remove do correio para evitar duplicações (clonagem de itens)
+    mensagem.resgatado = true;
+    usuario.correio = usuario.correio.filter(msg => msg.id !== mensagemId);
+
+    // 7. O PASSO CRÍTICO: Persistir as alterações no Banco de Dados
+    // Substitua a linha abaixo pelo método de salvar real do seu banco (ex: .save(), .update(), json.write())
+    await database.atualizarDadosUsuario(usuario.id, {
+        digibank: usuario.digibank,
+        correio: usuario.correio
+    });
+
+    return `Sucesso! O seu ${digimonParaEnviar.nome} foi enviado diretamente para o seu DigiBank!`;
+}

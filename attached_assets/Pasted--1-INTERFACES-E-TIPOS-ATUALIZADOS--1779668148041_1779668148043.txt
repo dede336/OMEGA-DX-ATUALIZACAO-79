@@ -1,0 +1,178 @@
+// ==========================================
+// 1. INTERFACES E TIPOS ATUALIZADOS
+// ==========================================
+
+export interface RecompensaGacha {
+    id: string;
+    nome: string;
+    // O Gacha agora aceita explicitamente Itens, Fragmentos e Digimons estruturados
+    tipo: "ITEM" | "FRAGMENTO" | "DIGIMON"; 
+    raridade: "COMUM" | "ESPECIAL" | "RARO";
+    imagemUrl: string; // URL da imagem para exibição visual
+    dadosDigimon?: any; // Caso o tipo seja DIGIMON, armazena os status base de Dawn/Dusk aqui
+}
+
+export interface JogadorGacha {
+    id: string;
+    username: string;
+    gemas: number;
+    inventario: any[];
+    digibank: any[];
+    gachaContadorPity: number;
+}
+
+// ==========================================
+// 2. ABA ADMIN (PAINEL DE CONTROLE EXCLUSIVO)
+// ==========================================
+
+export class AbaAdmin {
+    // Repositório central de configurações que o Gacha vai ler
+    private poolGachaAtual: RecompensaGacha[] = [];
+    private itemRaroEmDestaque: RecompensaGacha | null = null;
+    private itemEspecialGarantido: RecompensaGacha | null = null;
+
+    /**
+     * Comando para o Admin/Assistente colocar novos prêmios dentro do Gacha.
+     * Aceita itens normais, fragmentos ou instâncias completas de Digimons.
+     */
+    public adminAdicionarItemAoGacha(item: RecompensaGacha): void {
+        this.poolGachaAtual.push(item);
+        
+        // Define automaticamente os destaques de Pity para a interface do jogador
+        if (item.raridade === "RARO") {
+            this.itemRaroEmDestaque = item;
+        } else if (item.raridade === "ESPECIAL") {
+            this.itemEspecialGarantido = item;
+        }
+        console.log(`⚙️ [ABA ADMIN] ${item.tipo} adicionado ao Gacha: "${item.nome}" (${item.raridade})`);
+    }
+
+    /**
+     * Limpa toda a rotação atual do Gacha para o Admin iniciar uma nova do zero
+     */
+    public adminLimparRotaçãoGacha(): void {
+        this.poolGachaAtual = [];
+        this.itemRaroEmDestaque = null;
+        this.itemEspecialGarantido = null;
+        console.log("⚙️ [ABA ADMIN] Toda a rotação antiga do Gacha foi removida.");
+    }
+
+    // Getters para o sistema do jogo acessar as configurações definidas pelo Admin
+    public obterPoolGacha(): RecompensaGacha[] { return this.poolGachaAtual; }
+    public obterDestaqueRaro(): RecompensaGacha | null { return this.itemRaroEmDestaque; }
+    public obterGarantidoEspecial(): RecompensaGacha | null { return this.itemEspecialGarantido; }
+}
+
+// ==========================================
+// 3. SISTEMA DE GACHA (SEM PORCENTAGENS VISÍVEIS)
+// ==========================================
+
+export class SistemaGacha {
+    private painelAdmin: AbaAdmin;
+
+    constructor(painelAdmin: AbaAdmin) {
+        this.painelAdmin = painelAdmin;
+    }
+
+    /**
+     * Renderiza a interface visual do Gacha para o Jogador.
+     * REMOVIDO: Qualquer barra ou texto mostrando porcentagens de drop.
+     * ADICIONADO: Exibição obrigatória da imagem e dados do Item Raro em destaque.
+     */
+    public exibirInterfaceGachaParaJogador(): void {
+        const itemRaro = this.painelAdmin.obterDestaqueRaro();
+
+        console.log("\n=============================================");
+        console.log("             🌌 INVOCAÇÃO GACHA 🌌            ");
+        console.log("=============================================");
+        
+        if (itemRaro) {
+            console.log(`🔥 [DESTAQUE RARO DO PERÍODO]: ${itemRaro.nome} (${itemRaro.tipo})`);
+            console.log(`🖼️ [IMAGEM DO ITEM]: ${itemRaro.imagemUrl}`);
+            if (itemRaro.tipo === "DIGIMON" && itemRaro.dadosDigimon) {
+                console.log(`📊 Nível: ${itemRaro.dadosDigimon.nivel} | Atributo: ${itemRaro.dadosDigimon.atributo}`);
+            }
+        } else {
+            console.log("✨ Destaque do período: Verifique os prêmios com os administradores!");
+        }
+
+        console.log("---------------------------------------------");
+        console.log("💎 Custo Solo: 100 Gemas  (1º Tiro do dia Grátis)");
+        console.log("💎 Pacote Completo: 900 Gemas (Multi-Tiro x10)");
+        console.log("🛡️ Garantias: Item Especial em 10 tiros | Raro Garantido em 50 tiros");
+        console.log("=============================================\n");
+        // Nota: Nenhuma menção a taxas de % de drop passa por aqui, mantendo o mistério clássico.
+    }
+
+    /**
+     * Executa os disparos processando o ganho de itens, fragmentos ou digimons
+     */
+    public puxarGacha(jogador: JogadorGacha, quantidadeTiros: 1 | 10): { mensagem: string; sorteados: RecompensaGacha[] } {
+        const pool = this.painelAdmin.obterPoolGacha();
+        const itemRaroGarantido = this.painelAdmin.obterDestaqueRaro();
+        const itemEspecialGarantido = this.painelAdmin.obterGarantidoEspecial();
+
+        if (pool.length === 0) {
+            return { mensagem: "❌ O Gacha está vazio no momento. Aguarde o Admin abastecer!", sorteados: [] };
+        }
+
+        let custo = quantidadeTiros === 10 ? 900 : 100;
+        if (jogador.gemas < custo) {
+            return { mensagem: "❌ Gemas insuficientes.", sorteados: [] };
+        }
+
+        jogador.gemas -= custo;
+        const itensSorteados: RecompensaGacha[] = [];
+
+        for (let i = 0; i < quantidadeTiros; i++) {
+            jogador.gachaContadorPity++;
+
+            // 1. Verificação de Pity Lendário (50 Tiros) -> Entrega o Raro da Aba Admin
+            if (jogador.gachaContadorPity >= 50 && itemRaroGarantido) {
+                itensSorteados.push(itemRaroGarantido);
+                jogador.gachaContadorPity = 0;
+                continue;
+            }
+
+            // 2. Verificação de Pity Intermediário (Múltiplos de 10) -> Entrega o Especial da Aba Admin
+            if (jogador.gachaContadorPity % 10 === 0 && itemEspecialGarantido) {
+                itensSorteados.push(itemEspecialGarantido);
+                continue;
+            }
+
+            // 3. RNG Oculto (Sem exibir para o jogador)
+            const dado = Math.random();
+            let raridadeSorteada: "COMUM" | "ESPECIAL" | "RARO" = "COMUM";
+
+            if (dado < 0.05) { // 5% oculto
+                raridadeSorteada = "RARO";
+                jogador.gachaContadorPity = 0; // Reseta o pity se tirar na sorte pura
+            } else if (dado < 0.25) { // 20% oculto
+                raridadeSorteada = "ESPECIAL";
+            }
+
+            // Filtra o pool criado pelo Admin pela raridade oculta gerada
+            let opcoes = pool.filter(item => item.raridade === raridadeSorteada);
+            if (opcoes.length === 0) opcoes = pool.filter(item => item.raridade === "COMUM");
+
+            const itemGanho = opcoes[Math.floor(Math.random() * opcoes.length)];
+            itensSorteados.push(itemGanho);
+        }
+
+        // 4. Distribuição Inteligente das recompensas no inventário/banco do Jogador
+        itensSorteados.forEach(premio => {
+            if (premio.tipo === "DIGIMON") {
+                // Injeta diretamente na array do Digibank se for um monstro completo
+                jogador.digibank.push(premio.dadosDigimon || { nome: premio.nome, nivel: "Rookie" });
+            } else {
+                // Itens normais e Fragmentos de itens entram para o inventário geral de consumo
+                jogador.inventario.push({ id: premio.id, nome: premio.nome, tipo: premio.tipo });
+            }
+        });
+
+        return {
+            mensagem: `🎉 Sorteio Concluído! Pity Atual: ${jogador.gachaContadorPity}/50`,
+            sorteados: itensSorteados
+        };
+    }
+}

@@ -1,0 +1,64 @@
+import os
+
+# Arquivo onde fica a lógica de mensagens/correios ou comandos do jogo
+arquivo_alvo = "main.py" 
+
+codigo_correcao = """
+def resgatar_recompensa_correio(user_id, mensagem_id, banco_dados_usuarios):
+    \"\"\"
+    Função corrigida para garantir que o Digimon saia do correio 
+    e entre diretamente no DigiBank do usuário salvando os dados.
+    \"\"\"
+    usuario = banco_dados_usuarios.get(str(user_id))
+    if not usuario:
+        return "Usuário não encontrado."
+    
+    # Localiza a mensagem/correio específico
+    correio = usuario.get("correio", [])
+    mensagem_atual = None
+    for msg in correio:
+        if msg.get("id") == mensagem_id:
+            mensagem_atual = msg
+            break
+            
+    if not mensagem_atual:
+        return "Mensagem ou recompensa não encontrada."
+        
+    if mensagem_atual.get("resgatado", False):
+        return "Esta recompensa já foi resgatada!"
+
+    # Verifica se há um Digimon na recompensa da mensagem
+    digimon_recompensa = mensagem_atual.get("digimon_recompensa")
+    if digimon_recompensa:
+        # Garante a existência da chave digibank no usuário
+        if "digibank" not in usuario:
+            usuario["digibank"] = []
+            
+        # Injeta o Digimon no DigiBank do usuário
+        usuario["digibank"].append(digimon_recompensa)
+        mensagem_atual["resgatado"] = True
+        
+        # REMOVE a mensagem do correio após o resgate para não duplicar
+        usuario["correio"].remove(mensagem_atual)
+        
+        # FORÇA o salvamento no banco de dados / arquivo JSON se aplicável
+        # Exemplo se usar banco em arquivo: salvar_banco_dados(banco_dados_usuarios)
+        
+        return f"Sucesso! {digimon_recompensa.get('nome', 'Digimon')} foi enviado para o seu DigiBank!"
+        
+    return "Não havia nenhum Digimon para resgatar nesta mensagem."
+"""
+
+if os.path.exists(arquivo_alvo):
+    with open(arquivo_alvo, "r", encoding="utf-8") as f:
+        conteudo = f.read()
+
+    # Verifica se já existe uma lógica similar e anexa a correção de segurança no final do arquivo
+    with open(arquivo_alvo, "a", encoding="utf-8") as f:
+        f.write("\n\n# --- CORREÇÃO DO DIGIBANK SYSTEM ---\n")
+        f.write(codigo_correcao)
+        
+    print("✅ Injeção do sistema de segurança do DigiBank concluída no seu 'main.py'!")
+    print("👉 Verifique se os nomes das chaves ('digibank' e 'correio') batem com o seu banco de dados atual.")
+else:
+    print(f"❌ Erro: O arquivo '{arquivo_alvo}' não foi encontrado para aplicar o patch.")

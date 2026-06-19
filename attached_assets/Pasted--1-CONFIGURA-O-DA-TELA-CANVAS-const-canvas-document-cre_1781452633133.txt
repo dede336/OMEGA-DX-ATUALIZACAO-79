@@ -1,0 +1,218 @@
+// 1. CONFIGURAÇÃO DA TELA (CANVAS)
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d')!;
+canvas.width = 800;
+canvas.height = 600;
+document.body.appendChild(canvas);
+ctx.imageSmoothingEnabled = false; // Pixel art nítida
+
+const TAM_TILE = 32;
+const LARGURA_MAPA = 640;
+const COLUNAS = Math.floor(LARGURA_MAPA / TAM_TILE);
+const LINHAS = Math.floor(600 / TAM_TILE);
+
+// 2. GERADOR MATEMÁTICO DE PIXEL ART (SEM DEPENDER DE IMAGENS)
+const imagens: { [key: number]: HTMLCanvasElement } = {};
+
+function criarTile(tipo: number): HTMLCanvasElement {
+    const c = document.createElement('canvas');
+    c.width = TAM_TILE; c.height = TAM_TILE;
+    const _ctx = c.getContext('2d')!;
+    
+    if (tipo === 0) { // Grama detalhada estilo Pokémon
+        _ctx.fillStyle = "#2ecc71"; _ctx.fillRect(0, 0, 32, 32);
+        _ctx.fillStyle = "#27ae60";
+        for (let i = 0; i < 32; i += 8) {
+            for (let j = 0; j < 32; j += 8) {
+                _ctx.fillRect(i + 2, j + 4, 2, 4);
+                _ctx.fillRect(i + 4, j + 2, 2, 2);
+            }
+        }
+    } else if (tipo === 1) { // Terra com pedrinhas
+        _ctx.fillStyle = "#d35400"; _ctx.fillRect(0, 0, 32, 32);
+        _ctx.fillStyle = "#ba4a00";
+        for (let i = 0; i < 32; i += 6) {
+            _ctx.fillRect((i * 3) % 28, (i * 7) % 28, 3, 3);
+        }
+    } else if (tipo === 2) { // Água com ondas
+        _ctx.fillStyle = "#2980b9"; _ctx.fillRect(0, 0, 32, 32);
+        _ctx.fillStyle = "#3498db";
+        for (let y = 4; y < 32; y += 8) {
+            _ctx.fillRect(2, y, 12, 2); _ctx.fillRect(18, y + 4, 12, 2);
+        }
+    } else if (tipo === 3) { // Rocha de Montanha GBA
+        _ctx.fillStyle = "#7f8c8d"; _ctx.fillRect(0, 0, 32, 32);
+        _ctx.fillStyle = "#95a5a6"; _ctx.fillRect(2, 2, 28, 28);
+        _ctx.fillStyle = "#bdc3c7"; _ctx.fillRect(4, 4, 12, 12);
+        _ctx.fillStyle = "#34495e"; _ctx.strokeRect(1, 1, 30, 30);
+    }
+    return c;
+}
+
+for (let i = 0; i < 4; i++) { imagens[i] = criarTile(i); }
+
+// 3. GERADOR DA SPRITE SHEET DO JOGADOR (FRENTE, TRÁS, LADOS, PASSOS)
+const canvasPlayer = document.createElement('canvas');
+canvasPlayer.width = 128; canvasPlayer.height = 128;
+const pCtx = canvasPlayer.getContext('2d')!;
+
+function desenharFramePlayer(cx: number, cy: number, direcao: number, passo: number) {
+    const ox = cx * 32 + 16;
+    const oy = cy * 32 + 16;
+    let balancoY = 0;
+    if (passo === 1 || passo === 3) balancoY = -2; // Pula de leve ao dar o passo
+
+    // Corpo/Roupas (Vermelho clássico)
+    pCtx.fillStyle = "#e74c3c";
+    pCtx.fillRect(ox - 6, oy - 2 + balancoY, 12, 12);
+
+    // Pernas (Mudam de posição conforme o frame do passo)
+    pCtx.fillStyle = "#2c3e50";
+    if (passo === 1) { // Passo Esquerdo
+        pCtx.fillRect(ox - 6, oy + 10 + balancoY, 4, 4);
+        pCtx.fillRect(ox + 2, oy + 8 + balancoY, 4, 4);
+    } else if (passo === 3) { // Passo Direito
+        pCtx.fillRect(ox - 6, oy + 8 + balancoY, 4, 4);
+        pCtx.fillRect(ox + 2, oy + 10 + balancoY, 4, 4);
+    } else { // Parado
+        pCtx.fillRect(ox - 5, oy + 9, 4, 5);
+        pCtx.fillRect(ox + 1, oy + 9, 4, 5);
+    }
+
+    // Cabeça/Pele
+    pCtx.fillStyle = "#fddcac";
+    pCtx.fillRect(ox - 6, oy - 14 + balancoY, 12, 12);
+
+    // Cabelo do Treinador (Boné/Cabelo)
+    pCtx.fillStyle = "#34495e";
+    pCtx.fillRect(ox - 7, oy - 16 + balancoY, 14, 4);
+
+    // Detalhes do Rosto (Olhos mudam de lado baseado na direção)
+    pCtx.fillStyle = "#000000";
+    if (direcao === 0) { // Baixo
+        pCtx.fillRect(ox - 4, oy - 10 + balancoY, 2, 2);
+        pCtx.fillRect(ox + 2, oy - 10 + balancoY, 2, 2);
+    } else if (direcao === 1) { // Cima (Apenas cabelo atrás)
+        pCtx.fillStyle = "#2c3e50"; pCtx.fillRect(ox - 6, oy - 12 + balancoY, 12, 8);
+    } else if (direcao === 2) { // Esquerda
+        pCtx.fillRect(ox - 5, oy - 10 + balancoY, 2, 2);
+    } else if (direcao === 3) { // Direita
+        pCtx.fillRect(ox + 3, oy - 10 + balancoY, 2, 2);
+    }
+}
+
+// Monta a tabela de animação completa [coluna, linha]
+for (let d = 0; d < 4; d++) {
+    for (let f = 0; f < 4; f++) {
+        desenharFramePlayer(f, d, d, f);
+    }
+}
+
+// 4. CONFIGURAÇÕES INICIAIS DO MAPA E MOTOR
+const matrizMapa: number[][] = Array(LINHAS).fill(0).map(() => Array(COLUNAS).fill(0));
+let blocoSelecionado = 0;
+
+let pColuna = 5; let pLinha = 5;
+let pPixelX = pColuna * TAM_TILE; let pPixelY = pLinha * TAM_TILE;
+let alvoX = pPixelX; let alvoY = pPixelY;
+let estaAndando = false;
+const VELOCIDADE = 2; 
+
+let direcaoOlhar = 0; 
+let frameAnimacao = 0; let contadorAnimacao = 0;
+const cicloCaminhada =; // Sequência exata de passos do GBA
+
+// 5. ENTRADAS DO USUÁRIO
+const teclas: { [key: string]: boolean } = {};
+window.addEventListener('keydown', (e) => teclas[e.key.toLowerCase()] = true);
+window.addEventListener('keyup', (e) => teclas[e.key.toLowerCase()] = false);
+
+let clicando = false;
+canvas.addEventListener('mousedown', () => clicando = true);
+canvas.addEventListener('mouseup', () => clicando = false);
+canvas.addEventListener('mousemove', (e) => {
+    if (!clicando) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+    if (x < LARGURA_MAPA) {
+        const c = Math.floor(x / TAM_TILE); const l = Math.floor(y / TAM_TILE);
+        if (c >= 0 && c < COLUNAS && l >= 0 && l < LINHAS && !(c === pColuna && l === pLinha)) {
+            matrizMapa[l][c] = blocoSelecionado;
+        }
+    }
+});
+
+canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+    if (x >= 660 && x <= 740) {
+        for (let i = 0; i < 4; i++) {
+            const baseY = 50 + (i * 70);
+            if (y >= baseY && y <= baseY + TAM_TILE) blocoSelecionado = i;
+        }
+    }
+});
+
+// 6. ATUALIZAR PASSOS NA GRADE TRAVADA (MECÂNICA RUBY/SAPPHIRE)
+function atualizar() {
+    if (!estaAndando) {
+        let dx = 0; let dy = 0;
+        if (teclas['arrowleft'] || teclas['a']) { dx = -1; direcaoOlhar = 2; }
+        else if (teclas['arrowright'] || teclas['d']) { dx = 1; direcaoOlhar = 3; }
+        else if (teclas['arrowup'] || teclas['w']) { dy = -1; direcaoOlhar = 1; }
+        else if (teclas['arrowdown'] || teclas['s']) { dy = 1; direcaoOlhar = 0; }
+
+        if (dx !== 0 || dy !== 0) {
+            const nc = pColuna + dx; const nl = pLinha + dy;
+            if (nc >= 0 && nc < COLUNAS && nl >= 0 && nl < LINHAS) {
+                if (matrizMapa[nl][nc] !== 2 && matrizMapa[nl][nc] !== 3) { 
+                    pColuna = nc; pLinha = nl;
+                    alvoX = pColuna * TAM_TILE; alvoY = pLinha * TAM_TILE;
+                    estaAndando = true; contadorAnimacao = 0;
+                }
+            }
+        }
+    } else {
+        if (pPixelX < alvoX) pPixelX += VELOCIDADE; else if (pPixelX > alvoX) pPixelX -= VELOCIDADE;
+        if (pPixelY < alvoY) pPixelY += VELOCIDADE; else if (pPixelY > alvoY) pPixelY -= VELOCIDADE;
+
+        contadorAnimacao++;
+        if (contadorAnimacao >= 6) { frameAnimacao = (frameAnimacao + 1) % 4; contadorAnimacao = 0; }
+        if (pPixelX === alvoX && pPixelY === alvoY) { estaAndando = false; frameAnimacao = 0; }
+    }
+}
+
+// 7. DESENHAR JOGO NA TELA
+function desenhar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // Desenha o chão e texturas geradas
+    for (let l = 0; l < LINHAS; l++) {
+        for (let c = 0; c < COLUNAS; c++) {
+            const t = matrizMapa[l][c];
+            ctx.drawImage(imagens[t], c * TAM_TILE, l * TAM_TILE);
+            ctx.strokeStyle = "rgba(0,0,0,0.05)"; ctx.strokeRect(c * TAM_TILE, l * TAM_TILE, TAM_TILE, TAM_TILE);
+        }
+    }
+    
+    // Desenha o Boneco Animado com suas pernas e cabeças
+    const fCol = cicloCaminhada[frameAnimacao];
+    ctx.drawImage(
+        canvasPlayer,
+        fCol * TAM_TILE, direcaoOlhar * TAM_TILE, TAM_TILE, TAM_TILE,
+        pPixelX, pPixelY, TAM_TILE, TAM_TILE
+    );
+
+    // Painel lateral de ferramentas (Escolha de blocos)
+    ctx.fillStyle = "#2c2c2c"; ctx.fillRect(640, 0, 160, 600);
+    const txts = ["Grama", "Terra", "Água (Block)", "Rocha (Block)"];
+    for (let i = 0; i < 4; i++) {
+        const BY = 50 + (i * 70);
+        if (blocoSelecionado === i) { ctx.strokeStyle = "#FFD700"; ctx.lineWidth = 3; ctx.strokeRect(655, BY - 5, TAM_TILE + 10, TAM_TILE + 10); }
+        ctx.drawImage(imagens[i], 660, BY);
+        ctx.fillStyle = "#fff"; ctx.font = "11px Arial"; ctx.fillText(txts[i], 660, BY + 45);
+    }
+}
+
+function loop() { atualizar(); desenhar(); requestAnimationFrame(loop); }
+window.onload = () => { loop(); };

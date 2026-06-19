@@ -1,0 +1,6 @@
+- [Custom characters re-render fix](custom-chars-rerender.md) — loadCustomCharacters() updates module vars but never triggers re-render; fix via customCharsRevision counter in GameContext.
+- [Expo native font defaultProps bug](expo-font-defaultprops.md) — StyleSheet.create().key returns a numeric ID on native; assigning it to Text.defaultProps.style silently fails. Must use a plain object.
+- [pokeemerald decomp assets](pokeemerald-decomp-assets.md) — metatile_attributes.bin is 2 bytes/entry; behavior 0x02=tall grass; map.bin bits 0-9=metatileId, 10-11=collision.
+- [Pokemon game multi-map system](pokemon-game-multimap.md) — map transitions use onEdgeReached(dx,dy) callback; pngjs for sprite transparency removal (BG color = top-left pixel ±12); map files in public/maps/*.json.
+- [Pokemon player sprite layout](pokemon-player-sprite.md) — brendan_walk.png / may_walk.png is 144×32 with 9 frames (16px each); exact frame order confirmed by user.
+- [Huanglongmon multi-sacrifice fusion](huanglongmon-fusion.md) — HARDCODED_CUSTOM_ALTERNATE_EVOLUTIONS injected at end of loadCustomCharacters; custom_327/328/329/1560→custom_331 with requiredSacrificeCharacters[]; RuinMode via DB evolvesFromId+requiredItem.

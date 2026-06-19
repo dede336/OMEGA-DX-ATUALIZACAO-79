@@ -1,0 +1,147 @@
+# Continuação do digimon_database (Dawn/Dusk Original Stats)
+digimon_database.update({
+    # --- LINHA HYOKOMON (Pássaro Lendário) ---
+    "Hyokomon": {
+        "nivel": "Rookie", "atributo": "Vaccine", "elemento_principal": "Vento (Wind)",
+        "status_base": {"HP": 101, "MP": 110, "Attack": 72, "Defense": 61, "Spirit": 64, "Speed": 68},
+        "ataques": {
+            "ataque_base": {"nome": "Corte de Casca", "elemento": "Físico", "descricao": "Ataca usando os restos de sua casca de ovo."},
+            "ataque_special": {"nome": "Chama de Pintinho", "elemento": "Vento", "descricao": "Dispara uma rajada de vento cortante com piados agudos."}
+        },
+        "proxima_evolucao": "Buraimon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Buraimon": {
+        "nivel": "Champion", "atributo": "Vaccine", "elemento_principal": "Vento (Wind)",
+        "status_base": {"HP": 160, "MP": 154, "Attack": 103, "Defense": 94, "Spirit": 76, "Speed": 88},
+        "ataques": {
+            "ataque_base": {"nome": "Corte Duplo", "elemento": "Físico", "descricao": "Um ataque rápido com suas duas espadas."},
+            "ataque_special": {"nome": "Tornado de Lâminas", "elemento": "Vento", "descricao": "Gira suas espadas criando um redemoinho cortante."}
+        },
+        "proxima_evolucao": "Butenmon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Butenmon": {
+        "nivel": "Ultimate", "atributo": "Vaccine", "elemento_principal": "Vento (Wind)",
+        "status_base": {"HP": 218, "MP": 215, "Attack": 136, "Defense": 115, "Spirit": 101, "Speed": 116},
+        "ataques": {
+            "ataque_base": {"nome": "Espada de Luz", "elemento": "Físico", "descricao": "Golpe vertical devastador com sua espada solar."},
+            "ataque_special": {"nome": "Dança do Sol", "elemento": "Vento", "descricao": "Uma sequência de cortes na velocidade do vento."},
+        },
+        "proxima_evolucao": "Chronomon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Chronomon": {
+        "nivel": "Mega", "atributo": "Vaccine", "elemento_principal": "Sagrado (Holy)", # Chronomon Holy Mode
+        "status_base": {"HP": 350, "MP": 378, "Attack": 190, "Defense": 167, "Spirit": 188, "Speed": 145}, # Real game stats
+        "ataques": {
+            "ataque_base": {"nome": "Luz Eterna", "elemento": "Sagrado", "descricao": "Dispara partículas de luz que purificam o alvo."},
+            "ataque_special": {"nome": "Holy Flare", "elemento": "Sagrado", "descricao": "Invoca uma explosão de energia divina absoluta."}
+        },
+        "proxima_evolucao": "Chronomon DM", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Chronomon DM": { # Destroyer Mode
+        "nivel": "Mega", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 365, "MP": 350, "Attack": 198, "Defense": 155, "Spirit": 170, "Speed": 152},
+        "ataques": {
+            "ataque_base": {"nome": "Destruição Cronos", "elemento": "Trevas", "descricao": "Altera o tempo ao redor do oponente para desintegrá-lo."},
+            "ataque_special": {"nome": "Giga Death", "elemento": "Trevas", "descricao": "Uma onda de energia escura que corrói toda a matéria."}
+        },
+        "proxima_evolucao": "Nível Máximo Alcançado", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    # --- LINHA LUNAMON (Exclusivos Dusk / Lunar) ---
+    "Lunamon": {
+        "nivel": "Rookie", "atributo": "Data", "elemento_principal": "Água (Water)",
+        "status_base": {"HP": 102, "MP": 125, "Attack": 66, "Defense": 59, "Spirit": 72, "Speed": 68},
+        "ataques": {
+            "ataque_base": {"nome": "Arranhão Lunar", "elemento": "Físico", "descricao": "Ataca usando garras imbuídas de poder lunar."},
+            "ataque_special": {"nome": "Lágrima de Gelo", "elemento": "Água", "descricao": "Dispara esferas de água congelada concentrada."}
+        },
+        "proxima_evolucao": "Lekismon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Lekismon": {
+        "nivel": "Champion", "atributo": "Data", "elemento_principal": "Água (Water)",
+        "status_base": {"HP": 155, "MP": 175, "Attack": 95, "Defense": 88, "Spirit": 105, "Speed": 102},
+        "ataques": {
+            "ataque_base": {"nome": "Flecha Lunar", "elemento": "Água", "descricao": "Dispara flechas de gelo das suas orelhas."},
+            "ataque_special": {"nome": "Tear Shot", "elemento": "Água", "descricao": "Uma rajada d'água hipnótica que adormece o inimigo."}
+        },
+        "proxima_evolucao": "Crescemon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Crescemon": {
+        "nivel": "Ultimate", "atributo": "Data", "elemento_principal": "Água (Water)", # Unificado para Água/Gelo
+        "status_base": {"HP": 213, "MP": 268, "Attack": 114, "Defense": 108, "Spirit": 120, "Speed": 118}, # Real stats
+        "ataques": {
+            "ataque_base": {"nome": "Corte de Foice", "elemento": "Físico", "descricao": "Golpe veloz com sua foice lunar."},
+            "ataque_special": {"nome": "Archery Moon", "elemento": "Água", "descricao": "Dispara feixes de energia congelante em forma de flecha."}
+        },
+        "proxima_evolucao": "Dianamon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Dianamon": {
+        "nivel": "Mega", "atributo": "Data", "elemento_principal": "Água (Water)", # Unificado
+        "status_base": {"HP": 303, "MP": 370, "Attack": 172, "Defense": 144, "Spirit": 181, "Speed": 147}, # Real stats
+        "ataques": {
+            "ataque_base": {"nome": "Corte Glacial", "elemento": "Água", "descricao": "Desfere golpes congelantes com os machados das pernas."},
+            "ataque_special": {"nome": "Goodnight Moon", "elemento": "Água", "descricao": "Luz lunar que induz o oponente ao sono eterno."}
+        },
+        "proxima_evolucao": "Nível Máximo Alcançado", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    # --- LINHA CORONAMON (Exclusivos Dawn / Solar) ---
+    "Coronamon": {
+        "nivel": "Rookie", "atributo": "Vaccine", "elemento_principal": "Fogo (Fire)",
+        "status_base": {"HP": 106, "MP": 114, "Attack": 77, "Defense": 61, "Spirit": 61, "Speed": 66},
+        "ataques": {
+            "ataque_base": {"nome": "Soco de Fogo", "elemento": "Físico", "descricao": "Soco revestido de chamas solares."},
+            "ataque_special": {"nome": "Corona Flame", "elemento": "Fogo", "descricao": "Dispara uma esfera de fogo contínuo pela boca."}
+        },
+        "proxima_evolucao": "Firamon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Firamon": {
+        "nivel": "Champion", "atributo": "Vaccine", "elemento_principal": "Fogo (Fire)",
+        "status_base": {"HP": 171, "MP": 146, "Attack": 112, "Defense": 93, "Spirit": 80, "Speed": 88},
+        "ataques": {
+            "ataque_base": {"nome": "Mergulho de Fogo", "elemento": "Fogo", "descricao": "Cobre seu próprio corpo com chamas e se joga no alvo."},
+            "ataque_special": {"nome": "Bomba Flamejante", "elemento": "Fogo", "descricao": "Gera divisões de fogo que explodem ao tocar o chão."}
+        },
+        "proxima_evolucao": "Flaremon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Flaremon": {
+        "nivel": "Ultimate", "atributo": "Vaccine", "elemento_principal": "Fogo (Fire)",
+        "status_base": {"HP": 224, "MP": 213, "Attack": 140, "Defense": 124, "Spirit": 102, "Speed": 110},
+        "ataques": {
+            "ataque_base": {"nome": "Garra de Leão Sol", "elemento": "Físico", "descricao": "Cortes sequenciais rápidos com garras flamejantes."},
+            "ataque_special": {"nome": "Rugido Carmesim", "elemento": "Fogo", "descricao": "Ondas de choque sônicas feitas de fogo puro."}
+        },
+        "proxima_evolucao": "Apollomon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Apollomon": {
+        "nivel": "Mega", "atributo": "Vaccine", "elemento_principal": "Fogo (Fire)",
+        "status_base": {"HP": 337, "MP": 340, "Attack": 187, "Defense": 174, "Spirit": 155, "Speed": 137}, # Real stats
+        "ataques": {
+            "ataque_base": {"nome": "Soco do Sol", "elemento": "Físico", "descricao": "Um soco direto com o poder escaldante do Sol."},
+            "ataque_special": {"nome": "Solblaster", "elemento": "Fogo", "descricao": "Gera uma gigantesca esfera solar que derrete o oponente."}
+        },
+        "proxima_evolucao": "Nível Máximo Alcançado", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    # --- LINHA KERAMON (Destruidores de Dados) ---
+    "Keramon": {
+        "nivel": "Rookie", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 104, "MP": 118, "Attack": 79, "Defense": 56, "Spirit": 65, "Speed": 68},
+        "ataques": {
+            "ataque_base": {"nome": "Risada Maliciosa", "elemento": "Físico", "descricao": "Morde o inimigo enquanto solta gargalhadas."},
+            "ataque_special": {"nome": "Bala Maligna", "elemento": "Trevas", "descricao": "Expele uma esfera de dados destrutivos pela boca."}
+        },
+        "proxima_evolucao": "Kurisarimon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Kurisarimon": {
+        "nivel": "Champion", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 166, "MP": 151, "Attack": 116, "Defense": 98, "Spirit": 76, "Speed": 84},
+        "ataques": {
+            "ataque_base": {"nome": "Corte de Tentáculo", "elemento": "Físico", "descricao": "Usa suas pernas afiadas de casulo para estocar."},
+            "ataque_special": {"nome": "Data Crunch", "elemento": "Trevas", "descricao": "Gera uma rede escura que destrói a defesa do alvo."}
+        },
+        "proxima_evolucao": "Infermon", "imagem_url": "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Infermon": {
+        "nivel": "Ultimate", "atributo": "Virus", "elemento_principal": "Trevas (Dark)",
+        "status_base": {"HP": 219, "MP": 196, "Attack": 142, "Defense": 118, "Spirit": 93, "Speed": 112},

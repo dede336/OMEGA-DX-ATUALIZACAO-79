@@ -1,0 +1,56 @@
+let _apiUrl = '';
+// farmEvoMap: fromCharId → targetCharId  (for EGG/BABY/TRAINING pre-rookie chain)
+let _farmEvoMap: Record<string, string> = {};
+
+export interface CustomDigimonRaw {
+  id: string; dbId: number; name: string; attribute: string; rarity: string; element: string;
+  baseStats: { hp: number; mp: number; atk: number; def: number; spt: number; spd: number; apt: number };
+  description: string; attackName?: string; attackElement?: string;
+  spiritName?: string; spiritElement?: string;
+  isBaseForm: boolean; evolvesFromId?: string; requiredLevel?: number;
+  requiredItem?: string; requiredSacrificeCharacter?: string;
+  isFusion: boolean; fusionPartner?: string;
+  scannable: boolean; hasImage: boolean; imageMimeType?: string; imageScale: number;
+}
+
+export function loadCustomCharacters(chars: CustomDigimonRaw[], apiUrl: string) {
+  _apiUrl = apiUrl;
+  _customChars = {};
+  _farmEvoMap = {};
+  for (const c of chars) {
+    _customChars[c.id] = {
+      id: c.id, dbId: c.dbId, name: c.name,
+      attribute: c.attribute as Character['attribute'],
+      rarity: c.rarity as Character['rarity'],
+      element: c.element as Character['element'],
+      baseStats: c.baseStats, description: c.description,
+      attackName: c.attackName, attackElement: c.attackElement as Character['attackElement'],
+      spiritName: c.spiritName, spiritElement: c.spiritElement as Character['spiritElement'],
+      scannable: c.scannable, imageScale: c.imageScale ?? 0.8,
+      imageApiUrl: c.hasImage ? `${apiUrl}/digimons/custom/${c.dbId}/image` : undefined,
+    };
+  }
+  // Build farm evolution map: EGG→BABY, BABY→TRAINING, TRAINING→ROOKIE
+  const PRE_CHAIN = new Set(['EGG', 'BABY', 'TRAINING', 'COMMON']);
+  for (const c of chars) {
+    if (c.evolvesFromId && PRE_CHAIN.has(c.rarity)) {
+      const fromChar = chars.find((x) => x.id === c.evolvesFromId);
+      if (fromChar && ['EGG', 'BABY', 'TRAINING'].includes(fromChar.rarity)) {
+        _farmEvoMap[c.evolvesFromId] = c.id;
+      }
+    }
+  }
+
+  // Clear previous custom evolution registrations before re-registering
+  for (const key of Object.keys(EVOLUTIONS)) {
+    if (key.startsWith('custom_')) delete (EVOLUTIONS as Record<string, unknown>)[key];
+  }
+  for (const key of Object.keys(ALTERNATE_EVOLUTIONS)) {
+    if (key.startsWith('custom_')) delete (ALTERNATE_EVOLUTIONS as Record<string, unknown>)[key];
+  }
+
+  // Register custom evolutions into EVOLUTIONS / ALTERNATE_EVOLUTIONS maps
+  const SKIP_RARITIES = new Set(['EGG', 'BABY', 'TRAINING']);
+  for (const c of chars) {
+    if (!c.evolvesFromId || SKIP_RARITIES.has(c.rarity)) continue;
+    const fromId = c.evolvesFromId;

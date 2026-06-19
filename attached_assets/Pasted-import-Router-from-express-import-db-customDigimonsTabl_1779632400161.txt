@@ -1,0 +1,165 @@
+import { Router } from "express";
+import { db, customDigimonsTable, usersTable, gameSavesTable } from "@workspace/db";
+import { eq, sql } from "drizzle-orm";
+import { requireAuth } from "../middlewares/requireAuth.js";
+
+
+const router = Router();
+const MAX_CUSTOM_DIGIMONS = 2000;
+const DEDE_USERNAME = "dede336";
+
+function canCreateDigimon(auth: { isAdmin: boolean; role: string }): boolean {
+  return auth.isAdmin || auth.role === "digimon_creator";
+}
+
+function canEditDigimon(auth: { isAdmin: boolean; role: string }): boolean {
+  return auth.isAdmin || auth.role === 'digimon_creator';
+}
+
+function rowToDigimon(r: typeof customDigimonsTable.$inferSelect) {
+  return {
+    id: `custom_${r.id}`,
+    dbId: r.id,
+    name: r.name,
+    attribute: r.attribute,
+    rarity: r.rarity,
+    element: r.element,
+    baseStats: { hp: r.hp, mp: r.mp, atk: r.atk, def: r.def, spt: r.spt, spd: r.spd, apt: 60 },
+    description: r.description,
+    attackName: r.attackName ?? undefined,
+    attackElement: r.attackElement ?? undefined,
+    spiritName: r.spiritName ?? undefined,
+    spiritElement: r.spiritElement ?? undefined,
+    isBaseForm: r.isBaseForm,
+    evolvesFromId: r.evolvesFromId ?? undefined,
+    requiredLevel: r.requiredLevel ?? undefined,
+    requiredItem: r.requiredItem ?? undefined,
+    requiredSacrificeCharacter: r.requiredSacrificeCharacter ?? undefined,
+    isFusion: r.isFusion,
+    fusionPartner: r.fusionPartner ?? undefined,
+    scannable: r.scannable,
+    hasImage: !!r.imageBase64,
+    imageMimeType: r.imageMimeType ?? undefined,
+    imageScale: r.imageScale ?? 0.8,
+  };
+}
+
+// GET /digimons/custom
+router.get("/custom", async (_req, res) => {
+  const rows = await db.select().from(customDigimonsTable).orderBy(customDigimonsTable.id);
+  res.json({ digimons: rows.map(rowToDigimon) });
+});
+
+// GET /digimons/custom/:id/image
+router.get("/custom/:id/image", async (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  if (isNaN(id)) { res.status(400).json({ error: "ID inválido" }); return; }
+  const [row] = await db.select({ imageBase64: customDigimonsTable.imageBase64, imageMimeType: customDigimonsTable.imageMimeType }).from(customDigimonsTable).where(eq(customDigimonsTable.id, id)).limit(1);
+  if (!row || !row.imageBase64) { res.status(404).json({ error: "Imagem não encontrada" }); return; }
+  const buf = Buffer.from(row.imageBase64, "base64");
+  res.set("Content-Type", row.imageMimeType ?? "image/gif");
+  res.set("Cache-Control", "public, max-age=86400");
+  res.send(buf);
+});
+
+// GET /digimons/users — list all players (admin only)
+router.get("/users", requireAuth, async (req, res) => {
+  if (!req.auth!.isAdmin) { res.status(403).json({ error: "Apenas admins podem fazer isso" }); return; }
+  const users = await db.select({ id: usersTable.id, username: usersTable.username, isAdmin: usersTable.isAdmin, role: usersTable.role }).from(usersTable).orderBy(usersTable.username);
+  res.json({ users });
+});
+
+// POST /digimons — create new custom Digimon (admin OR digimon_creator)
+router.post("/", requireAuth, async (req, res) => {
+  if (!canCreateDigimon(req.auth!)) {
+    res.status(403).json({ error: "Sem permissão para criar Digimons" }); return;
+  }
+
+  const count = await db.$count(customDigimonsTable);
+  if (count >= MAX_CUSTOM_DIGIMONS) { res.status(400).json({ error: "Limite máximo de Digimons atingido" }); return; }
+
+  const {
+    name, attribute, rarity, element,
+    hp, mp, atk, def, spt, spd,
+    description, attackName, attackElement, spiritName, spiritElement,
+    isBaseForm, evolvesFromId, requiredLevel, requiredItem, requiredSacrificeCharacter,
+    isFusion, fusionPartner, scannable, imageBase64, imageMimeType, imageScale,
+  } = req.body as Record<string, unknown>;
+
+  if (!name || !attribute || !rarity || !element || !hp || !mp || !atk || !def || !spt || !spd) {
+    res.status(400).json({ error: "Campos obrigatórios faltando" }); return;
+  }
+
+  const [inserted] = await db.insert(customDigimonsTable).values({
+    name: String(name),
+    attribute: String(attribute),
+    rarity: String(rarity),
+    element: String(element),
+    hp: Number(hp), mp: Number(mp), atk: Number(atk), def: Number(def), spt: Number(spt), spd: Number(spd),
+    description: description ? String(description) : '',
+    attackName: attackName ? String(attackName) : null,
+    attackElement: attackElement ? String(attackElement) : null,
+    spiritName: spiritName ? String(spiritName) : null,
+    spiritElement: spiritElement ? String(spiritElement) : null,
+    isBaseForm: isBaseForm === true || isBaseForm === 'true',
+    evolvesFromId: evolvesFromId ? String(evolvesFromId) : null,
+    requiredLevel: requiredLevel ? Number(requiredLevel) : null,
+    requiredItem: requiredItem ? String(requiredItem) : null,
+    requiredSacrificeCharacter: requiredSacrificeCharacter ? String(requiredSacrificeCharacter) : null,
+    isFusion: isFusion === true || isFusion === 'true',
+    fusionPartner: fusionPartner ? String(fusionPartner) : null,
+    scannable: scannable === false || scannable === 'false' ? false : true,
+    imageBase64: imageBase64 ? String(imageBase64) : null,
+    imageMimeType: imageMimeType ? String(imageMimeType) : null,
+    imageScale: imageScale ? Number(imageScale) : 0.8,
+  }).returning();
+
+  res.status(201).json({ id: `custom_${inserted.id}`, dbId: inserted.id });
+});
+
+// PUT /digimons/:id — edit existing custom Digimon (ONLY dede336)
+router.put("/:id", requireAuth, async (req, res) => {
+  if (!canEditDigimon(req.auth!)) {
+    res.status(403).json({ error: "Apenas o administrador principal pode editar Digimons" }); return;
+  }
+  const id = parseInt(req.params.id, 10);
+  if (isNaN(id)) { res.status(400).json({ error: "ID inválido" }); return; }
+
+  const {
+    name, attribute, rarity, element,
+    hp, mp, atk, def, spt, spd,
+    description, attackName, attackElement, spiritName, spiritElement,
+    isBaseForm, evolvesFromId, requiredLevel, requiredItem, requiredSacrificeCharacter,
+    isFusion, fusionPartner, scannable, imageBase64, imageMimeType, imageScale,
+  } = req.body as Record<string, unknown>;
+
+  const updateData: Partial<typeof customDigimonsTable.$inferInsert> = { updatedAt: new Date() };
+  if (name !== undefined) updateData.name = String(name);
+  if (attribute !== undefined) updateData.attribute = String(attribute);
+  if (rarity !== undefined) updateData.rarity = String(rarity);
+  if (element !== undefined) updateData.element = String(element);
+  if (hp !== undefined) updateData.hp = Number(hp);
+  if (mp !== undefined) updateData.mp = Number(mp);
+  if (atk !== undefined) updateData.atk = Number(atk);
+  if (def !== undefined) updateData.def = Number(def);
+  if (spt !== undefined) updateData.spt = Number(spt);
+  if (spd !== undefined) updateData.spd = Number(spd);
+  if (description !== undefined) updateData.description = String(description);
+  if (attackName !== undefined) updateData.attackName = attackName ? String(attackName) : null;
+  if (attackElement !== undefined) updateData.attackElement = attackElement ? String(attackElement) : null;
+  if (spiritName !== undefined) updateData.spiritName = spiritName ? String(spiritName) : null;
+  if (spiritElement !== undefined) updateData.spiritElement = spiritElement ? String(spiritElement) : null;
+  if (isBaseForm !== undefined) updateData.isBaseForm = isBaseForm === true || isBaseForm === 'true';
+  if (evolvesFromId !== undefined) updateData.evolvesFromId = evolvesFromId ? String(evolvesFromId) : null;
+  if (requiredLevel !== undefined) updateData.requiredLevel = requiredLevel ? Number(requiredLevel) : null;
+  if (requiredItem !== undefined) updateData.requiredItem = requiredItem ? String(requiredItem) : null;
+  if (requiredSacrificeCharacter !== undefined) updateData.requiredSacrificeCharacter = requiredSacrificeCharacter ? String(requiredSacrificeCharacter) : null;
+  if (isFusion !== undefined) updateData.isFusion = isFusion === true || isFusion === 'true';
+  if (fusionPartner !== undefined) updateData.fusionPartner = fusionPartner ? String(fusionPartner) : null;
+  if (scannable !== undefined) updateData.scannable = scannable === true || scannable === 'true';
+  if (imageBase64 !== undefined) updateData.imageBase64 = imageBase64 ? String(imageBase64) : null;
+  if (imageMimeType !== undefined) updateData.imageMimeType = imageMimeType ? String(imageMimeType) : null;
+  if (imageScale !== undefined) updateData.imageScale = Number(imageScale);
+
+  const [updated] = await db.update(customDigimonsTable).set(updateData).where(eq(customDigimonsTable.id, id)).returning();
+  if (!updated) { res.status(404).json({ error: "Digimon não encontrado" }); return; }

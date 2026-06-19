@@ -1,0 +1,208 @@
+import uuid
+
+# ==================== SISTEMA DE ATUALIZAÇÃO / BANCO DE DADOS GLOBAL ====================
+class GameDatabase:
+    def __init__(self):
+        self.usuarios = {}        # Guarda os dados de todos os jogadores
+        self.itens_globais = []    # Itens/Fases existentes no jogo
+        self.digimons_globais = [] # Digimons existentes no jogo
+        self.correio_global = []   # Atualizações enviadas pelo Admin
+
+# Instância global para simular o banco de dados do servidor
+db = GameDatabase()
+
+# ==================== SISTEMA DE ATUALIZAÇÃO (ADMIN) ====================
+class Admin:
+    def __init__(self, username="Admin"):
+        self.username = username
+        self.is_admin = True
+
+    def cadastrar_novo_conteudo(self, tipo, nome, detalhes):
+        """O Admin adiciona um novo Digimon, Item ou Fase ao código do jogo"""
+        conteudo = {"tipo": tipo, "nome": nome, "detalhes": detalhes}
+        if tipo == "digimon":
+            db.digimons_globais.append(conteudo)
+        elif tipo in ["item", "fase"]:
+            db.itens_globais.append(conteudo)
+        
+        # Envia automaticamente para o canal de atualizações (Correio)
+        id_att = str(uuid.uuid4())[:8]
+        atualizacao = {
+            "id": id_att,
+            "titulo": f"Nova Atualização: Adição de {tipo.capitalize()}!",
+            "conteudo": conteudo,
+            "mensagem": f"O administrador adicionou: {nome}. Clique em atualizar para aplicar ao seu jogo!"
+        }
+        db.correio_global.append(atualizacao)
+        print(f"📢 [ADMIN] Nova atualização de {tipo} enviada para o correio global!")
+
+# ==================== JOGADOR / TAMER ====================
+class Tamer:
+    def __init__(self, name, is_admin=False):
+        self.name = name
+        self.is_admin = is_admin
+        self.level = 1
+        self.digibank = []        # Lista de Digimons guardados
+        self.slots_batalha = {1: None, 2: None, 3: None} # Slots de time (máx 3)
+        self.correio = []         # Caixa de entrada de e-mails/atualizações
+        self.atualizacoes_aplicadas = set()
+        self.amigos = []          # Lista de objetos Tamer (amigos)
+
+    # --- SISTEMA DE CORREIO E ATUALIZAÇÃO ---
+    def checar_correio(self):
+        """Busca novas atualizações do servidor que ainda não foram aplicadas"""
+        for att in db.correio_global:
+            if att["id"] not in self.atualizacoes_aplicadas and att not in self.correio:
+                self.correio.append(att)
+        
+        print(f"\n📩 [Correio de {self.name}] Você tem {len(self.correio)} novas atualizações pendentes.")
+
+    def aplicar_atualizacao(self, id_atualizacao):
+        """O jogador clica no e-mail para atualizar o seu jogo local"""
+        for email in self.correio:
+            if email["id"] == id_atualizacao:
+                # Aqui o jogo do usuário sincroniza e baixa a modificação
+                conteudo = email["conteudo"]
+                self.atualizacoes_aplicadas.add(id_atualizacao)
+                self.correio.remove(email)
+                print(f"✅ [Jogo Atualizado] {self.name} baixou a modificação: {conteudo['nome']} adicionado com sucesso!")
+                return
+        print("❌ Atualização não encontrada ou já aplicada.")
+
+    # --- DIGIBANK E SELEÇÃO DE SLOTS ---
+    def capturar_digimon(self, especie, status_total):
+        # Cada digimon recebe um ID ÚNICO. Assim eles aparecem SEPARADOS no banco.
+        novo_digimon = {
+            "id": str(uuid.uuid4())[:5],
+            "especie": especie,
+            "status": status_total,
+            "animacao_ativa": f"[Animação de Idle do {especie}]"
+        }
+        self.digibank.append(novo_digimon)
+        print(f"👾 {self.name} obteve {especie} (ID: {novo_digimon['id']})! Salvo separadamente no Digibank.")
+
+    def visualizar_digibank(self):
+        print(f"\n🏦 --- DIGIBANK DE {self.name} ---")
+        for d in self.digibank:
+            print(f"ID: {d['id']} | Espécie: {d['especie']} | Status: {d['status']}")
+
+    def selecionar_digimon_para_slot(self, numero_slot):
+        """Simula a barra de rolagem onde o jogador vê todos e escolhe um para o slot"""
+        if numero_slot not in [1, 2, 3]:
+            print("Slot inválido.")
+            return
+        
+        print(f"\n📜 [Barra de Rolagem] Escolha um Digimon para o Slot {numero_slot}:")
+        for index, d in enumerate(self.digibank):
+            print(f"[{index}] {d['especie']} (ID: {d['id']})")
+        
+        # Simulação de clique na barra de rolagem (escolhendo o primeiro da lista como exemplo)
+        if self.digibank:
+            escolha = 0 
+            self.slots_batalha[numero_slot] = self.digibank[escolha]
+            print(f"⚔️ {self.digibank[escolha]['especie']} alocado no Slot {numero_slot}!")
+        else:
+            print("Você não tem Digimons no banco.")
+
+    # --- SISTEMA DE AMIGOS ---
+    def adicionar_amigo(self, amigo_tamer):
+        if amigo_tamer not in self.amigos:
+            self.amigos.append(amigo_tamer)
+            print(f"🤝 {self.name} e {amigo_tamer.name} agora são amigos!")
+
+    def inspecionar_perfil_amigo(self, amigo_tamer):
+        print(f"\n👤 [Perfil de Amigo] Vendo dados de: {amigo_tamer.name}")
+        print("Slots de Batalha (Time):")
+        for slot, digimon in amigo_tamer.slots_batalha.items():
+            if digimon:
+                print(f"  Slot {slot}: {digimon['especie']} | Status: {digimon['status']}")
+                # Simulação de rolar o dedo em cima do digimon (Hover/Scroll)
+                print(f"  👆 [Gesto] {digimon['animacao_ativa']}")
+            else:
+                print(f"  Slot {slot}: Vazio")
+
+# ==================== SISTEMA DE RANKINGS ====================
+def exibir_rankings():
+    # Filtra para remover contas Admin dos Rankings
+    jogadores_validos = [j for j in db.usuarios.values() if not j.is_admin]
+
+    print("\n🏆 ======================== RANKINGS GLOBAIS ========================")
+    
+    # Imagem/Rank 1: Quantidade de Digimons
+    print("\n📊 [IMAGEM 1] RANKING: QUANTIDADE DE DIGIMONS")
+    rank_qtd = sorted(jogadores_validos, key=lambda j: len(j.digibank), reverse=True)
+    for i, j in enumerate(rank_qtd[:3], 1):
+        print(f"{i}º Lugar: {j.name} - {len(j.digibank)} Digimons")
+
+    # Imagem/Rank 2: Nível do Tamer
+    print("\n🎖️ [IMAGEM 2] RANKING: LEVEL DO TAMER")
+    rank_lvl = sorted(jogadores_validos, key=lambda j: j.level, reverse=True)
+    for i, j in enumerate(rank_lvl[:3], 1):
+        print(f"{i}º Lugar: {j.name} - Tamer Lvl {j.level}")
+
+    # Imagem/Rank 3: Melhores Status de Digimon
+    print("\n🔥 [IMAGEM 3] RANKING: MELHORES STATUS DE DIGIMON")
+    todos_digimons = []
+    for j in jogadores_validos:
+        for d in j.digibank:
+            todos_digimons.append({"dono": j.name, "especie": d["especie"], "status": d["status"]})
+    
+    rank_status = sorted(todos_digimons, key=lambda d: d["status"], reverse=True)
+    for i, d in enumerate(rank_status[:3], 1):
+        print(f"{i}º Lugar: {d['especie']} (Dono: {d['dono']}) - Status: {d['status']}")
+    print("====================================================================")
+
+# ==================== TELA INICIAL (MUDANÇA DE LAYOUT) ====================
+def exibir_tela_inicial(tamer):
+    print(f"\n📱 --- TELA INICIAL (Logado como: {tamer.name}) ---")
+    print("[Abas Superiores]: AVENTURA | PERFIL | RANKING | CORREIO")
+    print("--------------------------------------------------")
+    # Aventura foi removido daqui porque já está na aba superior. Agora a Digifarm assume o destaque!
+    print("🏠 [Destaque Central] -> 🌾 ENTRAR NA DIGIFARM 🌾")
+    print("--------------------------------------------------")
+
+
+# ==================== SIMULAÇÃO COMPLETA DO JOGO ====================
+
+# 1. Instanciando o Admin e Criando Jogadores no Servidor
+admin_server = Admin()
+tamer1 = Tamer("Player_Vitor")
+tamer2 = Tamer("Player_Marcus")
+
+db.usuarios["Vitor"] = tamer1
+db.usuarios["Marcus"] = tamer2
+
+# 2. Configurando os inventários iniciais (Pegando múltiplos Digimons iguais para testar o Digibank)
+tamer1.capturar_digimon("Agumon", 150)
+tamer1.capturar_digimon("Agumon", 180) # Segundo Agumon: vai ficar separado!
+tamer1.capturar_digimon("Wargreymon", 950)
+tamer1.level = 5
+
+tamer2.capturar_digimon("Agumon", 120)
+tamer2.capturar_digimon("Gabumon", 210)
+tamer2.level = 3
+
+# Mostrando o Digibank separado
+tamer1.visualizar_digibank()
+
+# 3. Selecionando Slots de Batalha (Barra de Rolagem)
+tamer1.selecionar_digimon_para_slot(1)
+
+# 4. Sistema de Amigos e Animação
+tamer1.adicionar_amigo(tamer2)
+tamer1.inspecionar_perfil_amigo(tamer2)
+
+# 5. Exibindo os Rankings (Excluindo o Admin de forma limpa)
+exibir_rankings()
+
+# 6. Atualização do Admin sendo enviada via Correio
+print("\n--- O Admin vai criar um novo item e fase agora ---")
+admin_server.cadastrar_novo_conteudo("item", "Digivice Alfa", "Aumenta o ganho de XP da Farm")
+admin_server.cadastrar_novo_conteudo("fase", "Área Desértica", "Nova fase adicionada ao jogo")
+
+# Os jogadores checam o correio e atualizam seus respectivos jogos
+tamer1.checar_correio()
+tamer1.aplicar_atualizacao(db.correio_global[0]["id"]) # Jogador 1 aplicando a primeira atualização
+
+# 7. Nova Interface de Usuário adaptada
+exibir_tela_inicial(tamer1)

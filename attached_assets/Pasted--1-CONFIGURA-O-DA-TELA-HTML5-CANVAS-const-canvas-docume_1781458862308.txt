@@ -1,0 +1,144 @@
+// 1. CONFIGURAÇÃO DA TELA (HTML5 CANVAS)
+const canvas = document.createElement('canvas');
+const ctx = canvas.getContext('2d')!;
+canvas.width = 800; canvas.height = 600;
+document.body.appendChild(canvas);
+ctx.imageSmoothingEnabled = false; // Mantém o pixel art nítido do GBA
+
+const TAM_TILE = 16; 
+const LARGURA_MAPA = 640;
+const ALTURA_MAPA = 600;
+const COLUNAS = Math.floor(LARGURA_MAPA / TAM_TILE);
+const LINHAS = Math.floor(ALTURA_MAPA / TAM_TILE);
+
+// 2. CARREGAR GRÁFICOS DO REPLIT (DIRETO EM CORES E SEM ESPAÇOS)
+const imgTileset = new Image(); 
+imgTileset.src = 'assets/tiles_secondary.png'; // Use a folha que você extraiu
+
+const imgPlayer = new Image(); 
+imgPlayer.src = 'assets/player.png'; 
+
+// Matriz do mapa (Inicia tudo limpo)
+const matrizMapa: [number, number][][] = Array(LINHAS).fill(null).map(() => 
+    Array(COLUNAS).fill(null).map(() =>)
+);
+
+let blocoSelX = 0;
+let blocoSelY = 0;
+
+// 3. POSIÇÃO E MOVIMENTO DO PERSONAGEM
+let pColuna = 15; let pLinha = 15;
+let pPixelX = pColuna * TAM_TILE; let pPixelY = pLinha * TAM_TILE;
+let alvoX = pPixelX; let alvoY = pPixelY;
+let estaAndando = false;
+const VELOCIDADE_PASSO = 1; 
+
+let direcaoOlhar = 0; let frameAnimacao = 0; let contadorAnimacao = 0;
+const cicloCaminhada = Array.of(0, 1, 0, 2); 
+
+// 4. LEITURA DE ENTRADAS (MOUSE E TECLADO)
+const teclas: { [key: string]: boolean } = {};
+window.addEventListener('keydown', (e) => teclas[e.key.toLowerCase()] = true);
+window.addEventListener('keyup', (e) => teclas[e.key.toLowerCase()] = false);
+
+let clicando = false;
+canvas.addEventListener('mousedown', () => clicando = true);
+canvas.addEventListener('mouseup', () => clicando = false);
+
+canvas.addEventListener('mousemove', (e) => {
+    if (!clicando) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+    if (x < LARGURA_MAPA) {
+        const c = Math.floor(x / TAM_TILE); const l = Math.floor(y / TAM_TILE);
+        if (c >= 0 && c < COLUNAS && l >= 0 && l < LINHAS) {
+            if (!(c === pColuna && l === pLinha)) {
+                matrizMapa[l][c] = [blocoSelX, blocoSelY];
+            }
+        }
+    }
+});
+
+canvas.addEventListener('click', (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+    if (x >= 640) {
+        blocoSelX = Math.floor((x - 640) / TAM_TILE) * TAM_TILE;
+        blocoSelY = Math.floor(y / TAM_TILE) * TAM_TILE;
+    }
+});
+
+function atualizar() {
+    if (!estaAndando) {
+        let dx = 0; let dy = 0;
+        if (teclas['arrowleft'] || teclas['a']) { dx = -1; direcaoOlhar = 2; }
+        else if (teclas['arrowright'] || teclas['d']) { dx = 1; direcaoOlhar = 3; }
+        else if (teclas['arrowup'] || teclas['w']) { dy = -1; direcaoOlhar = 1; }
+        else if (teclas['arrowdown'] || teclas['s']) { dy = 1; direcaoOlhar = 0; }
+
+        if (dx !== 0 || dy !== 0) {
+            const nc = pColuna + dx; const nl = pLinha + dy;
+            if (nc >= 0 && nc < COLUNAS && nl >= 0 && nl < LINHAS) {
+                pColuna = nc; pLinha = nl;
+                alvoX = pColuna * TAM_TILE; alvoY = pLinha * TAM_TILE;
+                estaAndando = true; contadorAnimacao = 0;
+            }
+        }
+    } else {
+        if (pPixelX < alvoX) pPixelX += VELOCIDADE_PASSO; else if (pPixelX > alvoX) pPixelX -= VELOCIDADE_PASSO;
+        if (pPixelY < alvoY) pPixelY += VELOCIDADE_PASSO; else if (pPixelY > alvoY) pPixelY -= VELOCIDADE_PASSO;
+
+        contadorAnimacao++;
+        if (contadorAnimacao >= 8) { frameAnimacao = (frameAnimacao + 1) % 4; contadorAnimacao = 0; }
+        if (pPixelX === alvoX && pPixelY === alvoY) { estaAndando = false; frameAnimacao = 0; }
+    }
+}
+
+function desenhar() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Fundo de grama viva padrão
+    ctx.fillStyle = "#70c858";
+    ctx.fillRect(0, 0, LARGURA_MAPA, 600);
+
+    // Desenha o cenário sem deixar espaços vazios entre os blocos
+    for (let l = 0; l < LINHAS; l++) {
+        for (let c = 0; c < COLUNAS; c++) {
+            const [bx, by] = matrizMapa[l][c];
+            if (imgTileset.complete && imgTileset.width > 0) {
+                ctx.drawImage(
+                    imgTileset, 
+                    bx, by, 16, 16, 
+                    c * TAM_TILE, l * TAM_TILE, 16, 16 // Colagem perfeita sem lacunas
+                );
+            }
+        }
+    }
+
+    // Desenha o protagonista Brendan
+    if (imgPlayer.complete && imgPlayer.width > 0) {
+        const fCol = cicloCaminhada[frameAnimacao];
+        ctx.drawImage(imgPlayer, fCol * 16, direcaoOlhar * 32, 16, 32, pPixelX, pPixelY - 16, 16, 32);
+    } else {
+        ctx.fillStyle = "red"; ctx.fillRect(pPixelX, pPixelY, TAM_TILE, TAM_TILE);
+    }
+
+    // Menu lateral direito
+    ctx.fillStyle = "#161616"; ctx.fillRect(640, 0, 160, 600);
+    if (imgTileset.complete && imgTileset.width > 0) {
+        ctx.drawImage(imgTileset, 640, 0);
+    }
+
+    // Moldura de seleção amarela
+    ctx.strokeStyle = "#FFD700"; ctx.lineWidth = 1;
+    ctx.strokeRect(640 + blocoSelX, blocoSelY, TAM_TILE, TAM_TILE);
+}
+
+function loop() { atualizar(); desenhar(); requestAnimationFrame(loop); }
+
+imgTileset.onload = () => {
+    if (imgPlayer.complete) loop();
+};
+imgPlayer.onload = () => {
+    if (imgTileset.complete) loop();
+};

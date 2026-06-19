@@ -1,0 +1,131 @@
+// ==========================================
+// 1. INTERFACES E TIPOS BASE DE SISTEMA
+// ==========================================
+
+export type NetworkMode = "ONLINE" | "OFFLINE";
+
+export interface Item {
+    id: string;
+    nome: string;
+    tipo: "Item" | "Fragmento" | "Digiovo" | "Digimon";
+    trocavel: boolean; // Configuração do Admin para o Troca Hunter
+}
+
+export interface GachaReward extends Item {
+    raridade: "Comum" | "Raro" | "Especial";
+}
+
+export interface PlayerData {
+    id: string;
+    username: string;
+    gemas: number;
+    moedas: number;
+    digibank: any[];
+    inventario: Item[];
+    amigos: string[]; // IDs dos amigos
+    rankingPontos: number;
+    ultimoTiroGratis: string | null; // Data ISOAAAA-MM-DD
+    gachaContadorPity: number; // Conta até 50 para o garantido
+}
+
+export interface GachaConfig {
+    itensDisponiveis: GachaReward[];
+    garantido10Tiros: GachaReward; // Definido pelo Admin
+    garantido50Tiros: GachaReward; // Definido pelo Admin
+    taxasDrop: {
+        Comum: number;   // Ex: 0.75 (75%)
+        Especial: number; // Ex: 0.20 (20%)
+        Raro: number;     // Ex: 0.05 (5%)
+    };
+}
+
+// ==========================================
+// 2. SISTEMA CENTRAL DE MECÂNICAS (GAME ENGINE)
+// ==========================================
+
+export class DigimonGameEngine {
+    private modoAtual: NetworkMode = "OFFLINE";
+    private configGacha: GachaConfig;
+    private tabelaAdminTrocas: Map<string, boolean> = new Map(); // Cache do Admin para Troca Hunter
+
+    constructor(gachaConfigInicial: GachaConfig) {
+        this.configGacha = gachaConfigInicial;
+    }
+
+    // --- GERENCIAMENTO ONLINE / OFFLINE ---
+    
+    public alternarModoRede(modo: NetworkMode, dadosLocais?: PlayerData): void {
+        this.modoAtual = modo;
+        if (modo === "ONLINE") {
+            console.log("🌐 Conectado! Enviando dados locais e baixando atualizações do Admin...");
+            if (dadosLocais) this.sincronizarComServidor(dadosLocais);
+        } else {
+            console.log("📴 Modo Offline Ativado. Progresso salvando localmente na memória do aparelho.");
+        }
+    }
+
+    private async sincronizarComServidor(dados: PlayerData): Promise<void> {
+        // Lógica de envio via fetch/axios para a API do seu servidor Admin
+        // await fetch('https://seujogo.com', { method: 'POST', body: JSON.stringify(dados) });
+        console.log(`Dados do jogador ${dados.username} sincronizados em nuvem.`);
+    }
+
+    // --- RECURSOS EXCLUSIVOS ONLINE ---
+
+    public realizarBatalhaAmigo(player: PlayerData, amigoId: string): string {
+        if (this.modoAtual === "OFFLINE") {
+            return "❌ Você precisa estar Online para desafiar seus amigos em batalhas PvP!";
+        }
+        if (!player.amigos.includes(amigoId)) {
+            return "❌ Este jogador não está na sua lista de amigos.";
+        }
+        // Simulação de início da batalha síncrona
+        return `⚔️ Iniciando Batalha de Amigos contra o ID: ${amigoId}...`;
+    }
+
+    public consultarRankingGeral(): string {
+        if (this.modoAtual === "OFFLINE") {
+            return "❌ Conecte-se à internet para visualizar o Ranking Global.";
+        }
+        return "🏆 [ONLINE] Carregando Top 100 Líderes do Servidor...";
+    }
+
+    // --- SISTEMA: TROCA HUNTER (GERENCIADO PELO ADMIN) ---
+
+    /**
+     * Define globalmente se um item/digimon específico pode entrar no mercado de trocas
+     */
+    public adminConfigurarTrocaHunter(itemId: string, podeSerTrocado: boolean): void {
+        this.tabelaAdminTrocas.set(itemId, podeSerTrocado);
+        console.log(`⚙️ [ADMIN] Troca Hunter atualizado: Item ${itemId} -> Trocável: ${podeSerTrocado}`);
+    }
+
+    public executarTrocaHunter(remetente: PlayerData, destinatario: PlayerData, itemRemetente: Item): string {
+        // Validação da trava do Admin
+        const permissaoAdmin = this.tabelaAdminTrocas.has(itemRemetente.id) 
+            ? this.tabelaAdminTrocas.get(itemRemetente.id) 
+            : itemRemetente.trocavel;
+
+        if (!permissaoAdmin) {
+            return `🔒 O sistema Troca Hunter bloqueou esta operação: ${itemRemetente.nome} não é autorizado para trocas pelo Admin.`;
+        }
+
+        // Verifica se o remetente realmente possui o item
+        const index = remetente.inventario.findIndex(i => i.id === itemRemetente.id);
+        if (index === -1) return "❌ O remetente não possui este item.";
+
+        // Realiza a troca de inventário
+        remetente.inventario.splice(index, 1);
+        destinatario.inventario.push(itemRemetente);
+
+        return `🔄 Troca Hunter Concluída! ${itemRemetente.nome} enviado para ${destinatario.username}.`;
+    }
+
+    // --- SISTEMA: ECONOMIA E GACHA (SISTEMA DE TIROS) ---
+
+    /**
+     * Atualiza os prêmios ou taxas do Gacha em tempo real via comando Admin
+     */
+    public adminAtualizarGacha(novaConfig: GachaConfig): void {
+        this.configGacha = novaConfig;
+        console.log("⚙️ [ADMIN] Nova rotação e recompensas configuradas no Gacha com suces...

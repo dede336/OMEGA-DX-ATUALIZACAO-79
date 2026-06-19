@@ -1,0 +1,94 @@
+// 1. Definição estrita das estruturas (Garanta que seu banco use esses mesmos nomes)
+interface Digimon {
+    nome: string;
+    nivel: string;
+    atributo: string;
+    elemento_principal: string;
+    status_base: {
+        HP: number;
+        MP: number;
+        Attack: number;
+        Defense: number;
+        Spirit: number;
+        Speed: number;
+    };
+    ataques: {
+        ataque_base: { nome: string; elemento: string; descricao: string };
+        ataque_special: { nome: string; elemento: string; descricao: string };
+    };
+    imagem_url: string;
+}
+
+interface MensagemCorreio {
+    id: string;
+    titulo: string;
+    resgatado: boolean;
+    digimon_recompensa?: Digimon; // O Digimon enviado pelo Admin
+}
+
+interface Jogador {
+    id: string;
+    username: string;
+    correio: MensagemCorreio[];
+    digibank: Digimon[]; // O destino final do Digimon
+}
+
+/**
+ * FUNÇÃO CORRIGIDA DE RESGATE DO CORREIO
+ */
+export async function resgatarDigimonDoCorreio(
+    jogadorId: string, 
+    mensagemId: string, 
+    bancoDeDados: any
+): Promise<string> {
+    
+    // STEP 1: Força a busca atualizada do jogador direto no Banco de Dados
+    const jogador: Jogador | null = await bancoDeDados.buscarJogadorPorId(jogadorId);
+    if (!jogador) {
+        throw new Error("Jogador não encontrado no sistema.");
+    }
+
+    // STEP 2: Localiza a carta/mensagem correta enviada pelo Admin
+    const mensagemIndex = jogador.correio.findIndex(msg => msg.id === mensagemId);
+    if (mensagemIndex === -1) {
+        return "❌ Erro: Essa mensagem não existe ou já foi apagada.";
+    }
+
+    const mensagem = jogador.correio[mensagemIndex];
+
+    if (mensagem.resgatado) {
+        return "⚠️ Você já resgatou o prêmio desta mensagem!";
+    }
+
+    // STEP 3: Captura o Digimon anexo e valida se ele é um objeto real
+    const digimonParaTransferir = mensagem.digimon_recompensa;
+    if (!digimonParaTransferir || !digimonParaTransferir.nome) {
+        return "❌ Erro: Não há nenhum Digimon válido anexado a esta mensagem.";
+    }
+
+    // STEP 4: Garante que a array do DigiBank exista no perfil do jogador antes do push
+    if (!jogador.digibank || !Array.isArray(jogador.digibank)) {
+        jogador.digibank = [];
+    }
+
+    // STEP 5: ENTRADA NO DIGIBANK (Duplicidade prevenida: adiciona primeiro, limpa o correio depois)
+    jogador.digibank.push(digimonParaTransferir);
+    
+    // Marca como resolvido e remove da caixa de entrada do correio
+    mensagem.resgatado = true;
+    jogador.correio.splice(mensagemIndex, 1); 
+
+    // STEP 6: O PASSO MAIS IMPORTANTE (Onde o bug acontece)
+    // Aqui você DEVE chamar a função de salvar do seu banco de dados para gravar no disco/nuvem!
+    // Exemplos dependendo do que você usa no Replit:
+    // Se usa Mongoose/MongoDB: await jogador.save();
+    // Se usa Prisma: await bancoDeDados.jogador.update({ where: { id: jogadorId }, data: { digibank: jogador.digibank, correio: jogador.correio } });
+    // Se usa arquivo JSON local (fs): await bancoDeDados.salvarArquivoUsuarios(jogador);
+    
+    await bancoDeDados.salvarAlteracoesNoBanco(jogador.id, {
+        digibank: jogador.digibank,
+        correio: jogador.correio
+    });
+
+    return `🎉 Sucesso! Seu ${digimonParaTransferir.nome} foi movido com segurança para o seu DigiBank!`;
+}

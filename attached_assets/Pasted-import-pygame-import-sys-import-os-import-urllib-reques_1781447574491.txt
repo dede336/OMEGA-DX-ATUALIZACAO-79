@@ -1,0 +1,194 @@
+import pygame
+import sys
+import os
+import urllib.request
+
+# 1. CRIAR PASTAS E BAIXAR AS IMAGENS AUTOMATICAMENTE
+if not os.path.exists("assets"):
+    os.makedirs("assets")
+
+urls_blocos = {
+    "grama.png": "https://githubusercontent.com",
+    "terra.png": "https://githubusercontent.com",
+    "agua.png": "https://githubusercontent.com",
+    "rocha.png": "https://githubusercontent.com"
+}
+
+print("Carregando texturas...")
+for nome_arquivo, url in urls_blocos.items():
+    caminho = f"assets/{nome_arquivo}"
+    if not os.path.exists(caminho):
+        try: urllib.request.urlretrieve(url, caminho)
+        except: pass
+
+# 2. CONFIGURAÇÕES DO PYGAME
+pygame.init()
+LARGURA_TELA, ALTURA_TELA = 800, 600
+TAM_TILE = 32
+
+LARGURA_MAPA, ALTURA_MAPA = 640, 600
+COLUNAS, LINHAS = LARGURA_MAPA // TAM_TILE, ALTURA_MAPA // TAM_TILE
+
+TELA = pygame.display.set_mode((LARGURA_TELA, ALTURA_TELA))
+pygame.display.set_caption("Movimentação Pokémon GBA (Ruby/Sapphire)")
+
+# 3. CARREGAR GRÁFICOS DO MAPA
+texturas = {}
+nomes_texturas = ["grama.png", "terra.png", "agua.png", "rocha.png"]
+for i, nome in enumerate(nomes_texturas):
+    caminho = f"assets/{nome}"
+    if os.path.exists(caminho):
+        img = pygame.image.load(caminho).convert_alpha()
+        texturas[i] = pygame.transform.scale(img, (TAM_TILE, TAM_TILE))
+    else:
+        superficie = pygame.Surface((TAM_TILE, TAM_TILE))
+        superficie.fill([(34,139,34), (139,69,19), (28,107,160), (128,128,128)][i])
+        texturas[i] = superficie
+
+matriz_mapa = [[0 for _ in range(COLUNAS)] for _ in range(LINHAS)]
+bloco_selecionado = 0
+
+# 4. CONFIGURAÇÃO DO PERSONAGEM (ESTILO GBA)
+player_carregado = False
+caminho_player = "assets/player.png"
+
+if os.path.exists(caminho_player):
+    try:
+        sprite_sheet_player = pygame.image.load(caminho_player).convert_alpha()
+        player_carregado = True
+    except Exception as e:
+        print(f"Erro ao ler player.png: {e}")
+
+# Posição inicial na grade do mapa
+p_coluna = 5
+p_linha = 5
+
+# Posição real em pixels
+p_pixel_x = p_coluna * TAM_TILE
+p_pixel_y = p_linha * TAM_TILE
+
+alvo_x = p_pixel_x
+alvo_y = p_pixel_y
+esta_andando = False
+VELOCIDADE_PASSO = 2  # Velocidade clássica do GBA (2 pixels por frame)
+
+# Direções: 0=Baixo, 1=Cima, 2=Esquerda, 3=Direita
+direcao_olhar = 0 
+frame_animacao = 0
+contador_animacao = 0
+
+# Sequência de frames de caminhada clássica do Pokémon (Parado, Esquerda, Parado, Direita)
+ciclo_caminhada = [0, 1, 0, 2]
+
+# 5. LOOP DO MOTOR DO JOGO
+relogio = pygame.time.Clock()
+
+while True:
+    TELA.fill((30, 30, 30))
+    
+    for evento in pygame.event.get():
+        if evento.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
+            
+        if evento.type == pygame.MOUSEBUTTONDOWN:
+            pos_x, pos_y = pygame.mouse.get_pos()
+            if 660 <= pos_x <= 740:
+                for i in range(len(texturas)):
+                    base_y = 50 + (i * 70)
+                    if base_y <= pos_y <= base_y + TAM_TILE:
+                        bloco_selecionado = i
+
+    # Pintar o cenário com o mouse
+    if pygame.mouse.get_pressed():
+        pos_x, pos_y = pygame.mouse.get_pos()
+        if pos_x < LARGURA_MAPA:
+            c = pos_x // TAM_TILE
+            l = pos_y // TAM_TILE
+            if 0 <= c < COLUNAS and 0 <= l < LINHAS:
+                if not (c == p_coluna and l == p_linha):
+                    matriz_mapa[l][c] = bloco_selecionado
+
+    # 6. LÓGICA DE MOVIMENTAÇÃO EM GRADE (TRAVADA POR QUADRADO)
+    teclas = pygame.key.get_pressed()
+    
+    if not esta_andando:
+        dx, dy = 0, 0
+        # Verifica se o jogador pressionou alguma tecla de movimento
+        if teclas[pygame.K_LEFT] or teclas[pygame.K_a]:
+            dx, dy = -1, 0
+            direcao_olhar = 2 # Olha para a esquerda
+        elif teclas[pygame.K_RIGHT] or teclas[pygame.K_d]:
+            dx, dy = 1, 0
+            direcao_olhar = 3 # Olha para a direita
+        elif teclas[pygame.K_UP] or teclas[pygame.K_w]:
+            dx, dy = 0, -1
+            direcao_olhar = 1 # Olha para cima
+        elif teclas[pygame.K_DOWN] or teclas[pygame.K_s]:
+            dx, dy = 0, 1
+            direcao_olhar = 0 # Olha para baixo
+
+        # Se mudou de direção, inicia a caminhada para a próxima célula
+        if dx != 0 or dy != 0:
+            nova_coluna = p_coluna + dx
+            nova_linha = p_linha + dy
+            
+            if 0 <= nova_coluna < COLUNAS and 0 <= nova_linha < LINHAS:
+                # Sistema de colisão com água e pedras
+                tipo_bloco = matriz_mapa[nova_linha][nova_coluna]
+                if tipo_bloco != 2 and tipo_bloco != 3:
+                    p_coluna = nova_coluna
+                    p_linha = nova_linha
+                    alvo_x = p_coluna * TAM_TILE
+                    alvo_y = p_linha * TAM_TILE
+                    esta_andando = True
+                    contador_animacao = 0
+    else:
+        # Move o personagem pixel por pixel em direção ao alvo
+        if p_pixel_x < alvo_x: p_pixel_x += VELOCIDADE_PASSO
+        elif p_pixel_x > alvo_x: p_pixel_x -= VELOCIDADE_PASSO
+        
+        if p_pixel_y < alvo_y: p_pixel_y += VELOCIDADE_PASSO
+        elif p_pixel_y > alvo_y: p_pixel_y -= VELOCIDADE_PASSO
+
+        # Controla o tempo de troca dos passos
+        contador_animacao += 1
+        if contador_animacao >= 4:  # Velocidade da troca de pernas
+            frame_animacao = (frame_animacao + 1) % 4
+            contador_animacao = 0
+
+        # Chegou no destino? Trava na nova posição da grade
+        if p_pixel_x == alvo_x and p_pixel_y == alvo_y:
+            esta_andando = False
+            frame_animacao = 0 # Reseta para a pose parado
+
+    # 7. RENDERIZAR MAPA
+    for l in range(LINHAS):
+        for c in range(COLUNAS):
+            TELA.blit(texturas[matriz_mapa[l][c]], (c * TAM_TILE, l * TAM_TILE))
+            pygame.draw.rect(TELA, (40, 40, 40), (c * TAM_TILE, l * TAM_TILE, TAM_TILE, TAM_TILE), 1)
+
+    # 8. RENDERIZAR O PERSONAGEM (PLAYER)
+    if player_carregado:
+        # Pega o frame atual com base no ciclo de caminhada clássico
+        frame_atual_coluna = ciclo_caminhada[frame_animacao]
+        quadrado_recorte = pygame.Rect(frame_atual_coluna * TAM_TILE, direcao_olhar * TAM_TILE, TAM_TILE, TAM_TILE)
+        TELA.blit(sprite_sheet_player, (p_pixel_x, p_pixel_y), quadrado_recorte)
+    else:
+        pygame.draw.rect(TELA, (255, 0, 0), (p_pixel_x, p_pixel_y, TAM_TILE, TAM_TILE))
+
+    # 9. RENDERIZAR INTERFACE DA BARRA LATERAL
+    pygame.draw.rect(TELA, (50, 50, 50), (640, 0, 160, 600))
+    fonte = pygame.font.SysFont("Arial", 14)
+    nomes_labels = ["Grama", "Terra", "Água (Bloqueia)", "Rocha (Bloqueia)"]
+    
+    for i in range(len(texturas)):
+        base_y = 50 + (i * 70)
+        if bloco_selecionado == i:
+            pygame.draw.rect(TELA, (255, 215, 0), (655, base_y - 5, TAM_TILE + 10, TAM_TILE + 10), 3)
+        TELA.blit(texturas[i], (660, base_y))
+        texto = fonte.render(nomes_labels[i], True, (255, 255, 255))
+        TELA.blit(texto, (660, base_y + 40))
+
+    pygame.display.flip()
+    relogio.tick(60)

@@ -1,0 +1,177 @@
+// Interface para tipagem estrita no TypeScript
+interface Ataque {
+    nome: string;
+    elemento: string;
+    descricao: string;
+}
+
+interface StatusBase {
+    HP: number;
+    MP: number;
+    Attack: number;
+    Defense: number;
+    Spirit: number;
+    Speed: number;
+}
+
+interface DigimonData {
+    nivel: "Rookie" | "Champion" | "Ultimate" | "Mega" | "Ultra";
+    atributo: "Vaccine" | "Data" | "Virus" | "Free";
+    elemento_principal: "Fogo" | "Água" | "Terra" | "Vento" | "Trovão" | "Sagrado" | "Trevas" | "Máquina";
+    status_base: StatusBase;
+    ataques: {
+        ataque_base: Ataque;
+        ataque_special: Ataque;
+    };
+    proxima_evolucao: string;
+    imagem_url: string;
+}
+
+// Banco de Dados Expandido em TypeScript
+export const digimonDatabase: Record<string, DigimonData> = {
+    // --- LINHA CHRONOMON (Sagrado / Pássaro Sagrado) ---
+    "Hyokomon": {
+        nivel: "Rookie", atributo: "Vaccine", elemento_principal: "Sagrado",
+        status_base: { HP: 101, MP: 114, Attack: 72, Defense: 60, Spirit: 68, Speed: 65 },
+        ataques: {
+            ataque_base: { nome: "Espada de Bambu", elemento: "Sagrado", descricao: "Ataca golpeando com sua espada de madeira." },
+            ataque_special: { nome: "Chá Carateca", elemento: "Sagrado", descricao: "Lança uma xícara de chá fervente abençoada." }
+        },
+        proxima_evolucao: "Buraimon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Buraimon": {
+        nivel: "Champion", atributo: "Vaccine", elemento_principal: "Sagrado",
+        status_base: { HP: 160, MP: 155, Attack: 108, Defense: 90, Spirit: 82, Speed: 92 },
+        ataques: {
+            ataque_base: { nome: "Corte Duplo", elemento: "Sagrado", descricao: "Ataque rápido cruzando suas duas espadas." },
+            ataque_special: { nome: "Giro de Tsubame", elemento: "Sagrado", descricao: "Um corte acrobático aéreo devastador." }
+        },
+        proxima_evolucao: "Butenmon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Butenmon": {
+        nivel: "Ultimate", atributo: "Vaccine", elemento_principal: "Sagrado",
+        status_base: { HP: 215, MP: 220, Attack: 140, Defense: 118, Spirit: 105, Speed: 124 },
+        ataques: {
+            ataque_base: { nome: "Luz da Alvorada", elemento: "Sagrado", descricao: "Bate as asas liberando uma onda de luz pura." },
+            ataque_special: { nome: "Dança Solar", elemento: "Sagrado", descricao: "Uma sequência implacável de cortes flamejantes divinos." }
+        },
+        proxima_evolucao: "Chronomon DM", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Chronomon DM": { // Destroyer Mode
+        nivel: "Mega", atributo: "Virus", elemento_principal: "Trevas",
+        status_base: { HP: 295, MP: 310, Attack: 180, Defense: 162, Spirit: 155, Speed: 150 },
+        ataques: {
+            ataque_base: { nome: "Voz da Destruição", elemento: "Trevas", descricao: "Um rugido que estraçalha os dados do oponente." },
+            ataque_special: { nome: "Chronos Death", elemento: "Trevas", descricao: "Para o tempo local e consome a energia vital do alvo." }
+        },
+        proxima_evolucao: "Chronomon HM", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Chronomon HM": { // Holy Mode
+        nivel: "Ultra", atributo: "Vaccine", elemento_principal: "Sagrado",
+        status_base: { HP: 320, MP: 350, Attack: 195, Defense: 180, Spirit: 190, Speed: 185 },
+        ataques: {
+            ataque_base: { nome: "Holy Flare", elemento: "Sagrado", descricao: "Dispara feixes de luz cósmica pelos dedos." },
+            ataque_special: { nome: "Chronos Giga Divine", elemento: "Sagrado", descricao: "Invoca a energia de todas as eras para purificar o mal." }
+        },
+        proxima_evolucao: "Nível Máximo Alcançado", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    // --- LINHA LUNAMON (Água / Noite) ---
+    "Lunamon": {
+        nivel: "Rookie", atributo: "Data", elemento_principal: "Água",
+        status_base: { HP: 98, MP: 125, Attack: 66, Defense: 58, Spirit: 75, Speed: 72 },
+        ataques: {
+            ataque_base: { nome: "Tapa Lunar", elemento: "Água", descricao: "Dá um tapa usando suas orelhas cheias de água dadas pela lua." },
+            ataque_special: { nome: "Lágrima Lunar", elemento: "Água", descricao: "Dispara uma esfera de água fria concentrada." }
+        },
+        proxima_evolucao: "Lekismon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Lekismon": {
+        nivel: "Champion", atributo: "Data", elemento_principal: "Água",
+        status_base: { HP: 150, MP: 180, Attack: 95, Defense: 80, Spirit: 110, Speed: 105 },
+        ataques: {
+            ataque_base: { nome: "Flecha da Lua", elemento: "Água", descricao: "Dispara flechas de gelo e água pelas orelhas." },
+            ataque_special: { nome: "Noite de Lágrima", elemento: "Água", descricao: "Põe o inimigo para dormir com uma névoa pacífica." }
+        },
+        proxima_evolucao: "Crescemon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Crescemon": {
+        nivel: "Ultimate", atributo: "Data", elemento_principal: "Água",
+        status_base: { HP: 202, MP: 245, Attack: 124, Defense: 110, Spirit: 145, Speed: 138 },
+        ataques: {
+            ataque_base: { nome: "Corte Lunático", elemento: "Água", descricao: "Corta rapidamente usando suas foices gêmeas." },
+            ataque_special: { nome: "Archery Lunar", elemento: "Água", descricao: "Gera um arco gigante de pura água congelada." }
+        },
+        proxima_evolucao: "Dianamon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Dianamon": {
+        nivel: "Mega", atributo: "Data", elemento_principal: "Água",
+        status_base: { HP: 250, MP: 320, Attack: 148, Defense: 135, Spirit: 185, Speed: 162 },
+        ataques: {
+            ataque_base: { nome: "Crescent Haken", elemento: "Água", descricao: "Encanta o oponente com ilusões da lua antes de atacar." },
+            ataque_special: { nome: "Goodnight Moon", elemento: "Água", descricao: "Dispara um raio de gelo absoluto lunar que congela o alvo." }
+        },
+        proxima_evolucao: "Nível Máximo Alcançado", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    // --- LINHA CORONAMON (Fogo / Dia) ---
+    "Coronamon": {
+        nivel: "Rookie", atributo: "Vaccine", elemento_principal: "Fogo",
+        status_base: { HP: 105, MP: 112, Attack: 78, Defense: 62, Spirit: 64, Speed: 68 },
+        ataques: {
+            ataque_base: { nome: "Soco de Corona", elemento: "Fogo", descricao: "Desfere socos contínuos envoltos em plasma solar." },
+            ataque_special: { nome: "Bala de Fogo", elemento: "Fogo", descricao: "Cospe uma bola de fogo de alta temperatura." }
+        },
+        proxima_evolucao: "Firamon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Firamon": {
+        nivel: "Champion", atributo: "Vaccine", elemento_principal: "Fogo",
+        status_base: { HP: 165, MP: 150, Attack: 114, Defense: 88, Spirit: 85, Speed: 98 },
+        ataques: {
+            ataque_base: { nome: "Garra Flamejante", elemento: "Fogo", descricao: "Investida aérea caindo com garras em chamas." },
+            ataque_special: { nome: "Bomba Flamejante", elemento: "Fogo", descricao: "Dispara bombas de fogo geradas por sua crina." }
+        },
+        proxima_evolucao: "Flaremon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Flaremon": {
+        nivel: "Ultimate", atributo: "Vaccine", elemento_principal: "Fogo",
+        status_base: { HP: 218, MP: 205, Attack: 146, Defense: 115, Spirit: 112, Speed: 126 },
+        ataques: {
+            ataque_base: { nome: "Soco do Leão Marcial", elemento: "Fogo", descricao: "Uma enxurrada de socos na velocidade do som." },
+            ataque_special: { nome: "Onda Carmesim", elemento: "Fogo", descricao: "Dispara ondas de choque de fogo de seus braços." }
+        },
+        proxima_evolucao: "Apollomon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Apollomon": {
+        nivel: "Mega", atributo: "Vaccine", elemento_principal: "Fogo",
+        status_base: { HP: 270, MP: 275, Attack: 182, Defense: 145, Spirit: 140, Speed: 154 },
+        ataques: {
+            ataque_base: { nome: "Sola Breaker", elemento: "Fogo", descricao: "Cria esferas de fogo intenso com os punhos para bombardear." },
+            ataque_special: { nome: "Sol Blaster", elemento: "Fogo", descricao: "Gera um sol miniatura de suas costas e arremessa no inimigo." }
+        },
+        proxima_evolucao: "Nível Máximo Alcançado", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+
+    // --- LINHA KERAMON (Trevas / Inseto Diabólico) ---
+    "Keramon": {
+        nivel: "Rookie", atributo: "Virus", elemento_principal: "Trevas",
+        status_base: { HP: 92, MP: 130, Attack: 74, Defense: 50, Spirit: 80, Speed: 62 },
+        ataques: {
+            ataque_base: { nome: "Mordida Louca", elemento: "Trevas", descricao: "Morde rindo descontroladamente." },
+            ataque_special: { nome: "Bala de Bug", elemento: "Trevas", descricao: "Cospe um projétil destrutivo de dados corrompidos." }
+        },
+        proxima_evolucao: "Chrysalimon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Chrysalimon": {
+        nivel: "Champion", atributo: "Virus", elemento_principal: "Trevas",
+        status_base: { HP: 148, MP: 172, Attack: 102, Defense: 86, Spirit: 104, Speed: 78 },
+        ataques: {
+            ataque_base: { nome: "Esmagamento de Tentáculo", elemento: "Trevas", descricao: "Ataca batendo seus tentáculos rígidos de casulo." },
+            ataque_special: { nome: "Data Destroyer", elemento: "Trevas", descricao: "Lança raios de seus tentáculos que apagam os arquivos inimigos." }
+        },
+        proxima_evolucao: "Infermon", imagem_url: "COLE_O_LINK_DA_IMAGEM_AQUI"
+    },
+    "Infermon": {
+        nivel: "Ultimate", atributo: "Virus", elemento_principal: "Trevas",
+        status_base: { HP: 200, MP: 220, Attack: 136, Defense: 110, Spirit: 125, Speed: 128 },
+        ataques: {
