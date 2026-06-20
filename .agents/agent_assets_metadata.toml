@@ -143,3 +143,9 @@ id = "bPTv0faYCDmBEhuMOOsa4"
 uri = "file://artifacts/omega-dx10/assets/images/digimons/BlackImperialdramon_Dragon_Mode_vg.webp"
 type = "image"
 title = "Black Imperialdramon Dragon Mode"
+
+[[outputs]]
+id = "9oIxkBGyNHJaal3RP7rRQ"
+uri = "file://artifacts/omega-dx10/assets/images/characters/imperialDramonFM.webp"
+type = "image"
+title = "Black Imperialdramon Fighter Mode"
