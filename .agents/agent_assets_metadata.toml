@@ -137,3 +137,9 @@ id = "WD7CQj_cBMM1T9-jcAPIi"
 uri = "file://artifacts/omega-dx10/assets/images/eggs/egg_special.gif"
 type = "image"
 title = "⭐ Especial"
+
+[[outputs]]
+id = "bPTv0faYCDmBEhuMOOsa4"
+uri = "file://artifacts/omega-dx10/assets/images/digimons/BlackImperialdramon_Dragon_Mode_vg.webp"
+type = "image"
+title = "Black Imperialdramon Dragon Mode"
