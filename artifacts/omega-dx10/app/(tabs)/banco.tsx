@@ -11,7 +11,7 @@ import { useColors } from '@/hooks/useColors';
 import { useAuth } from '@/context/AuthContext';
 import {
   ATTRIBUTES, ELEMENTS, CHARACTERS, RARITY_COLORS, RARITY_LABELS,
-  CODEX_ORDER, EVOLUTIONS, ALTERNATE_EVOLUTIONS, FUSIONS, SCANNABLE_CHARACTERS,
+  CODEX_ORDER, EVOLUTIONS, ALTERNATE_EVOLUTIONS, EXTRA_ALTERNATE_EVOLUTIONS, FUSIONS, SCANNABLE_CHARACTERS,
 } from '@/constants/gameData';
 import { pixelStyle } from '@/constants/pixelStyle';
 import { CharacterAvatar, ScanCard, AttributeBadge, ElementBadge } from '@/components/GameComponents';
@@ -68,6 +68,16 @@ function getObtainMethods(charId: string): ObtainMethod[] {
         type: 'altEvo', from: fromId, level: altEvo.requiredLevel,
         sacrifice: altEvo.requiredSacrificeCharacter,
         sacrifices: (altEvo as any).requiredSacrificeCharacters as string[] | undefined,
+        item: altEvo.requiredItem,
+      });
+    }
+  }
+  for (const [fromId, altEvo] of Object.entries(EXTRA_ALTERNATE_EVOLUTIONS)) {
+    if (altEvo.evolvesTo === charId) {
+      methods.push({
+        type: 'altEvo', from: fromId, level: altEvo.requiredLevel,
+        sacrifice: altEvo.requiredSacrificeCharacter,
+        sacrifices: undefined,
         item: altEvo.requiredItem,
       });
     }

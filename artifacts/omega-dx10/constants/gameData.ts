@@ -577,6 +577,19 @@ export const CHARACTERS: Record<string, Character> = {
     spiritName: 'Royal Slash ⚔️',
     spiritElement: 'LIGHT',
   },
+  blackImperialdramonFM: {
+    id: 'blackImperialdramonFM',
+    name: 'Black Imperialdramon FM',
+    rarity: 'LEGENDARY',
+    attribute: 'VC',
+    element: 'DARK',
+    baseStats: { hp: 330, mp: 355, atk: 185, def: 148, spt: 130, spd: 140, apt: 85 },
+    description: 'A forma negra e corrompida do Imperialdramon Fighter Mode, forjada pelo poder sombrio do Black Digitron. Empunha o Positron Laser corrompido pelas trevas com força devastadora e velocidade incomparável.',
+    attackName: 'Dark Positron Laser 🖤',
+    attackElement: 'DARK',
+    spiritName: 'Giga Darkness 🌑',
+    spiritElement: 'DARK',
+  },
   rosemon: {
     id: 'rosemon',
     name: 'Rosemon',
@@ -1293,6 +1306,10 @@ export const HARDCODED_CUSTOM_ALTERNATE_EVOLUTIONS: Record<string, {
   'custom_331':  { evolvesTo: 'custom_1677', requiredLevel: 70, label: 'Huanglongmon: Ruin Mode', requiredItem: 'taikyoku_feather' },
 };
 
+export const EXTRA_ALTERNATE_EVOLUTIONS: Record<string, { evolvesTo: string; requiredLevel: number; label: string; requiredItem?: string; requiredSacrificeCharacter?: string }> = {
+  imperialDramonFM: { evolvesTo: 'blackImperialdramonFM', requiredLevel: 50, label: 'Black Imperialdramon FM', requiredItem: 'black_digitron' },
+};
+
 // Bidirectional form changes — no level reset, no requirement, toggle freely
 export const FORM_CHANGES: Record<string, string> = {
   imperialDramonFM: 'imperialDramonRM',
@@ -1331,9 +1348,10 @@ export const ROOKIE_OF: Record<string, string> = {
   // Veemon / Imperialdramon
   exVeemon:         'veemon',
   paildramon:       'veemon',
-  imperialDramonFM: 'veemon',
-  imperialDramonRM: 'veemon',
-  imperialDramonPM: 'veemon',
+  imperialDramonFM:    'veemon',
+  imperialDramonRM:    'veemon',
+  imperialDramonPM:    'veemon',
+  blackImperialdramonFM: 'veemon',
   // Silphymon / Valdurmon
   silphymon:        'aquilamon',
   valdurmon:        'silphymon',
@@ -1371,6 +1389,8 @@ export const ITEM_NAMES: Record<string, string> = {
   piece_battery_gold:     'Bateria Dourada',
   taikyoku_feather:       'Pena Taikyoku 🪶',
   piece_taikyoku_feather: 'Fragmento da Pena Taikyoku',
+  black_digitron:         'Black Digitron 🖤',
+  piece_black_digitron:   'Fragmento do Black Digitron',
 };
 
 // Characters that can be scanned (encountered as enemies in battle)
@@ -1416,7 +1436,7 @@ export const CODEX_ORDER: string[] = [
   // DemiDevimon / VenomMyotismon
   'demiDevimon', 'devimon', 'myotismon', 'vnonMyotismon',
   // Veemon / Imperialdramon
-  'veemon', 'exVeemon', 'paildramon', 'imperialDramonFM', 'imperialDramonRM', 'imperialDramonPM',
+  'veemon', 'exVeemon', 'paildramon', 'imperialDramonFM', 'imperialDramonRM', 'imperialDramonPM', 'blackImperialdramonFM',
   // Wormmon / Stingmon line (JewelBeemon / TigerVespamon via DB)
   'wormon', 'stingmon',
   // Betamon / Seadramon line (MegaSeadramon / MetalSeadramon via DB)
@@ -1829,6 +1849,7 @@ export const GAME_MAPS: GameMap[] = [
           { type: 'piece', id: 'piece_brasao_conhecimento', amount: 1, chance: 0.10 },
           { type: 'piece', id: 'piece_brasao_luz',          amount: 1, chance: 0.10 },
           { type: 'piece', id: 'piece_brasao_amor',         amount: 1, chance: 0.10 },
+          { type: 'piece', id: 'piece_black_digitron',       amount: 1, chance: 0.05 },
         ],
       },
     ],
@@ -2244,6 +2265,19 @@ export const CRAFT_RECIPES: CraftRecipe[] = [
     resultItemId: 'pulseira_ouro',
     resultItemName: 'Pulseira Dourada',
     resultRarity: 'RARE',
+  },
+  // ── Black Digitron: Dungeon Gulus drop ────────────────────────────────────
+  {
+    pieceId: 'piece_black_digitron',
+    pieceName: 'Fragmento do Black Digitron',
+    pieceDescription: 'Drop raro (5%) da masmorra do GulusGammamon. Junte 10 para forjar o Black Digitron e evoluir o Imperialdramon FM para Black Imperialdramon FM.',
+    pieceIcon: 'zap',
+    pieceColor: '#1e1b4b',
+    requiredCount: 10,
+    bitsCost: 0,
+    resultItemId: 'black_digitron',
+    resultItemName: 'Black Digitron 🖤',
+    resultRarity: 'LEGENDARY',
   },
 ];
 

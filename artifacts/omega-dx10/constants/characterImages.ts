@@ -389,6 +389,7 @@ const CHARACTER_IMAGES: Record<string, any> = {
   zanbamon: require('../assets/images/digimons/Zanbamon_vg.webp'),
   zeedMillenniummon: require('../assets/images/digimons/ZeedMillenniummon_vg.webp'),
   blackImperialdramonDragonMode: require('../assets/images/digimons/BlackImperialdramon_Dragon_Mode_vg.webp'),
+  blackImperialdramonFM: require('../assets/images/characters/BlackImperialdramonFM.gif'),
   blackGhoulmon: require('../assets/images/digimons/blackGhoulmon_29_vg.webp'),
   skullmamon: require('../assets/images/digimons/digimon-skullmamon.gif'),
 };

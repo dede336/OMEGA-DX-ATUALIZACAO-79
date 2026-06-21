@@ -10,7 +10,7 @@ import { Feather } from '@expo/vector-icons';
 import { useColors } from '@/hooks/useColors';
 import { useGame, OwnedCharacter, SacrificeResult } from '@/context/GameContext';
 import {
-  CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, FORM_CHANGES,
+  CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, EXTRA_ALTERNATE_EVOLUTIONS, FORM_CHANGES,
   RARITY_COLORS, RARITY_LABELS,
   SACRIFICE_DROPS, ROOKIE_OF, SACRIFICE_SCAN_OVERRIDES, SACRIFICE_SCAN_PCT, ITEM_NAMES, TAMERS,
 } from '@/constants/gameData';
@@ -234,7 +234,7 @@ export default function CollectionScreen() {
     setModalOwned(null);
   }
 
-  const handleEvolve = useCallback((ownedId: string, fromCharId: string, toCharId: string, alternate?: boolean, sacrificeOwnedId?: string) => {
+  const handleEvolve = useCallback((ownedId: string, fromCharId: string, toCharId: string, alternate?: boolean, sacrificeOwnedId?: string, alternate2?: boolean) => {
     closeModal();
     setSacrificePickerVisible(false);
     setPendingAltEvo(null);
@@ -243,7 +243,7 @@ export default function CollectionScreen() {
     titleScale.setValue(0.7);
     setEvoPhase('playing');
     setEvoAnim({ fromCharId, toCharId });
-    evolveDigimon(ownedId, alternate, sacrificeOwnedId);
+    evolveDigimon(ownedId, alternate, sacrificeOwnedId, alternate2);
   }, [evolveDigimon]);
 
   // Drive the animation phases
@@ -291,6 +291,12 @@ export default function CollectionScreen() {
     : (!altSacrificeCharId || altSacrificeCopies.length > 0);
   const modalCanAltEvolve = !!(modalOwned && modalAltEvo && modalOwned.level >= modalAltEvo.requiredLevel && hasAltReqItem && hasAltSacrifice);
   const modalAltEvoChar   = modalAltEvo ? CHARACTERS[modalAltEvo.evolvesTo] : undefined;
+
+  // ── Extra Alternate Evolution (alt2) ──────────────────────────────────────
+  const modalAlt2Evo          = modalOwned ? EXTRA_ALTERNATE_EVOLUTIONS[modalOwned.characterId] : undefined;
+  const hasAlt2ReqItem        = !modalAlt2Evo?.requiredItem || (pieces[modalAlt2Evo.requiredItem] ?? 0) > 0;
+  const modalCanAlt2Evolve    = !!(modalOwned && modalAlt2Evo && modalOwned.level >= modalAlt2Evo.requiredLevel && hasAlt2ReqItem);
+  const modalAlt2EvoChar      = modalAlt2Evo ? CHARACTERS[modalAlt2Evo.evolvesTo] : undefined;
 
   // Sacrifice info for current modal character
   const modalChar = modalOwned ? (getCharacter(modalOwned.characterId) ?? CHARACTERS[modalOwned.characterId] ?? null) : null;
@@ -492,6 +498,36 @@ export default function CollectionScreen() {
                           {modalAltEvo!.requiredItem ? `  · ${ITEM_NAMES[modalAltEvo!.requiredItem] ?? modalAltEvo!.requiredItem}` : ''}
                         </Text>
                         <CharacterAvatar characterId={modalAltEvo!.evolvesTo} size={32} />
+                      </View>
+                    )
+                  )}
+
+                  {/* Alt2 evo row — extra alternate evolution (e.g. Black Digitron) */}
+                  {modalAlt2Evo && modalAlt2EvoChar && (
+                    modalCanAlt2Evolve ? (
+                      <TouchableOpacity
+                        style={[styles.evoRow, { backgroundColor: '#0f172a', borderColor: '#6366f1' }]}
+                        activeOpacity={0.85}
+                        onPress={() => {
+                          if (!modalOwned || !modalAlt2Evo) return;
+                          handleEvolve(modalOwned.ownedId, modalOwned.characterId, modalAlt2Evo.evolvesTo, false, undefined, true);
+                        }}
+                      >
+                        <Feather name="arrow-up-circle" size={18} color="#6366f1" />
+                        <Text style={[styles.evoRowText, { color: '#6366f1' }]}>
+                          Evoluir → {modalAlt2Evo.label}
+                        </Text>
+                        <CharacterAvatar characterId={modalAlt2Evo.evolvesTo} size={32} />
+                      </TouchableOpacity>
+                    ) : (
+                      <View style={[styles.evoRow, { backgroundColor: colors.background, borderColor: '#6366f144' }]}>
+                        <Feather name="lock" size={16} color="#6366f1" />
+                        <Text style={[styles.evoRowText, { color: colors.mutedForeground, flex: 1 }]}>
+                          → {modalAlt2EvoChar.name}
+                          {' · Lv '}{modalAlt2Evo.requiredLevel}
+                          {modalAlt2Evo.requiredItem ? `  · ${ITEM_NAMES[modalAlt2Evo.requiredItem] ?? modalAlt2Evo.requiredItem}` : ''}
+                        </Text>
+                        <CharacterAvatar characterId={modalAlt2Evo.evolvesTo} size={32} />
                       </View>
                     )
                   )}

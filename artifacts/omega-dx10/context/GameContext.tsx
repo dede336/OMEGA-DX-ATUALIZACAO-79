@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import {
-  CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, FORM_CHANGES, FUSIONS, GAME_MAPS, expToNextLevel, tamerExpToNextLevel, CODEX_ORDER,
+  CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, EXTRA_ALTERNATE_EVOLUTIONS, FORM_CHANGES, FUSIONS, GAME_MAPS, expToNextLevel, tamerExpToNextLevel, CODEX_ORDER,
   EquipSlot, TamerGender, EQUIP_SLOTS_ORDER, DEFAULT_INVENTORY,
   CRAFT_RECIPES, CraftRecipe,
   SACRIFICE_DROPS, ROOKIE_OF, SACRIFICE_SCAN_OVERRIDES, SACRIFICE_SCAN_PCT,
@@ -429,11 +429,22 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
-  const evolveDigimon = useCallback((ownedId: string, alternate?: boolean, sacrificeOwnedId?: string) => {
+  const evolveDigimon = useCallback((ownedId: string, alternate?: boolean, sacrificeOwnedId?: string, alternate2?: boolean) => {
     setState((prev) => {
       const target = prev.collection.find((c) => c.ownedId === ownedId);
       if (!target) return prev;
-      if (alternate) {
+      if (alternate2) {
+        const evo = EXTRA_ALTERNATE_EVOLUTIONS[target.characterId];
+        if (!evo || target.level < evo.requiredLevel) return prev;
+        if (evo.requiredItem && (prev.pieces[evo.requiredItem] ?? 0) <= 0) return prev;
+        const newCollection = prev.collection.map((c) =>
+          c.ownedId === ownedId ? { ...c, characterId: evo.evolvesTo, level: 1, exp: 0 } : c
+        );
+        const newPieces = evo.requiredItem
+          ? { ...prev.pieces, [evo.requiredItem]: (prev.pieces[evo.requiredItem] ?? 0) - 1 }
+          : prev.pieces;
+        return { ...prev, collection: newCollection, pieces: newPieces };
+      } else if (alternate) {
         const evo = ALTERNATE_EVOLUTIONS[target.characterId];
         if (!evo || target.level < evo.requiredLevel) return prev;
         if (evo.requiredItem && (prev.pieces[evo.requiredItem] ?? 0) <= 0) return prev;

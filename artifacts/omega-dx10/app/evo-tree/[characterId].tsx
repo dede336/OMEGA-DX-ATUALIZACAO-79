@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { useColors } from '@/hooks/useColors';
 import {
-  CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, FUSIONS,
+  CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, EXTRA_ALTERNATE_EVOLUTIONS, FUSIONS,
   RARITY_COLORS, RARITY_LABELS, RarityId, TAMERS,
 } from '@/constants/gameData';
 import { getCharacter } from '@/constants/extendedCharacters';
@@ -46,6 +46,10 @@ function buildReverseMap(): Record<string, string[]> {
     if (!rev[evolvesTo]) rev[evolvesTo] = [];
     if (!rev[evolvesTo].includes(fromId)) rev[evolvesTo].push(fromId);
   }
+  for (const [fromId, { evolvesTo }] of Object.entries(EXTRA_ALTERNATE_EVOLUTIONS)) {
+    if (!rev[evolvesTo]) rev[evolvesTo] = [];
+    if (!rev[evolvesTo].includes(fromId)) rev[evolvesTo].push(fromId);
+  }
   return rev;
 }
 
@@ -58,8 +62,9 @@ function findRoot(charId: string, reverseMap: Record<string, string[]>, visited 
 }
 
 function buildTreeNode(charId: string, visited: Set<string>): TreeNode {
-  const mainNext = EVOLUTIONS[charId]?.evolvesTo;
-  const altNext  = ALTERNATE_EVOLUTIONS[charId]?.evolvesTo;
+  const mainNext  = EVOLUTIONS[charId]?.evolvesTo;
+  const altNext   = ALTERNATE_EVOLUTIONS[charId]?.evolvesTo;
+  const alt2Next  = EXTRA_ALTERNATE_EVOLUTIONS[charId]?.evolvesTo;
 
   // Collect ALL unique evolution targets that haven't been visited yet
   const targets: string[] = [];
@@ -68,6 +73,9 @@ function buildTreeNode(charId: string, visited: Set<string>): TreeNode {
   }
   if (altNext && altNext !== mainNext && !visited.has(altNext)) {
     targets.push(altNext);
+  }
+  if (alt2Next && alt2Next !== mainNext && alt2Next !== altNext && !visited.has(alt2Next)) {
+    targets.push(alt2Next);
   }
 
   // Mark all targets as visited BEFORE recursing to prevent cycles
