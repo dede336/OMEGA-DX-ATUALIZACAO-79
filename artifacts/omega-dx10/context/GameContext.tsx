@@ -185,7 +185,7 @@ interface GameContextValue extends GameState {
   isMapUnlocked: (mapId: string) => boolean;
   gainScan: (characterId: string, amount: number) => void;
   createFromScan: (characterId: string) => void;
-  evolveDigimon: (ownedId: string, alternate?: boolean, sacrificeOwnedId?: string) => void;
+  evolveDigimon: (ownedId: string, alternate?: boolean, sacrificeOwnedId?: string, alternate2?: boolean) => void;
   changeFormDigimon: (ownedId: string) => void;
   fuseDigimon: (keepOwnedId: string, sacrificeOwnedId: string) => boolean;
   sacrificeDigimon: (ownedId: string) => SacrificeResult;

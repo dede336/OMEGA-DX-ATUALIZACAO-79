@@ -754,7 +754,7 @@ export default function CollectionScreen() {
               })}
             </ScrollView>
             <TouchableOpacity
-              style={[styles.evolveLocked, { borderColor: colors.border, marginTop: 12 }, pixelStyle]}
+              style={[styles.evoRow, { borderColor: colors.border, marginTop: 12, justifyContent: 'center' }, pixelStyle]}
               onPress={() => setSacrificePickerVisible(false)}
             >
               <Text style={{ color: colors.mutedForeground, textAlign: 'center', fontWeight: '700' }}>{t('common.cancel')}</Text>

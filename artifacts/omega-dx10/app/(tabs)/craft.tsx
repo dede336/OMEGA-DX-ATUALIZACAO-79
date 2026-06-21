@@ -180,7 +180,7 @@ function DetailModal({
           </View>
 
           {/* Materials */}
-          <Text style={[modal.sectionLabel, { color: colors.mutedForeground }]}>{t('craft.materials')}</Text>
+          <Text style={[modal.sectionLabel, { color: colors.mutedForeground }]}>Materiais</Text>
           <ScrollView style={{ maxHeight: 200 }} showsVerticalScrollIndicator={false}>
             {allReqs.map(req => (
               <FragmentChip
@@ -209,7 +209,7 @@ function DetailModal({
           {alreadyCrafted ? (
             <View style={[modal.craftedBadge, { backgroundColor: '#22c55e22', borderColor: '#22c55e66' }, pixelStyle]}>
               <Feather name="check-circle" size={16} color="#22c55e" />
-              <Text style={[modal.craftedText, { color: '#22c55e' }]}>{recipe.resultItemName} {t('craft.crafted')}</Text>
+              <Text style={[modal.craftedText, { color: '#22c55e' }]}>{recipe.resultItemName} forjado!</Text>
             </View>
           ) : (
             <TouchableOpacity
@@ -224,7 +224,7 @@ function DetailModal({
             >
               <Feather name="tool" size={16} color={canCraft ? recipe.pieceColor : colors.mutedForeground} />
               <Text style={[modal.craftBtnText, { color: canCraft ? recipe.pieceColor : colors.mutedForeground }]}>
-                {canCraft ? `${t('craft.forge')} ${recipe.resultItemName}` : !hasEnoughPieces ? t('craft.missingMaterials') : `${t('craft.missingBits')} ${((recipe.bitsCost ?? 0) - bits).toLocaleString()} ${t('craft.bits')}`}
+                {canCraft ? `Forjar ${recipe.resultItemName}` : !hasEnoughPieces ? 'Materiais insuficientes' : `Faltam ${((recipe.bitsCost ?? 0) - bits).toLocaleString()} bits`}
               </Text>
             </TouchableOpacity>
           )}
