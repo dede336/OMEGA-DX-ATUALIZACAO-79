@@ -20,9 +20,11 @@ const EQUIP_ITEM_IMAGES: Record<string, any> = {
   blusa_social:     require('../assets/images/blusa_social.png'),
   bermuda_poliester: require('../assets/images/bermuda_poliester.png'),
   tenis_corrida:    require('../assets/images/tenis_corrida.png'),
-  gehenna:          require('../assets/images/gehenna.png'),
-  piece_gehenna:    require('../assets/images/gehenna.png'),
-  permissao_real:   require('../assets/images/permissao_real.png'),
+  gehenna:              require('../assets/images/gehenna.png'),
+  piece_gehenna:        require('../assets/images/gehenna.png'),
+  permissao_real:       require('../assets/images/permissao_real.png'),
+  black_digitron:       require('../assets/images/items/black_digitron.png'),
+  piece_black_digitron: require('../assets/images/items/black_digitron.png'),
 };
 
 export default EQUIP_ITEM_IMAGES;
