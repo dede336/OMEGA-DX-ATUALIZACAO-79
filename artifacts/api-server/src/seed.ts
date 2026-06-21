@@ -142,7 +142,7 @@ export async function seedCustomDigimons(): Promise<void> {
       attackName: "Garras Sombrias", attackElement: "DARK",
       spiritName: "Desespero de Dead End", spiritElement: "DARK",
       isBaseForm: false, scannable: true, isFusion: false,
-      evolvesFromId: `custom_${gammaId}`, requiredLevel: 20,
+      evolvesFromId: `custom_${gammaId}`, requiredLevel: 20, requiredItem: 'black_digitron',
       imageBase64: null, imageMimeType: null, imageScale: 0.8,
     }, true);
 
