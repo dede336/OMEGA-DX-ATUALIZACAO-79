@@ -30,6 +30,7 @@ const PIECE_META: Record<string, { label: string; icon: string; color: string; i
   piece_anel_sagrado:        { label: 'Fragmento do Anel Sagrado', icon: 'circle',  color: '#fde68a' },
   piece_gehenna:             { label: 'Fragmento do Gehenna',      icon: 'moon',    color: '#6366f1' },
   piece_caos:                { label: 'Fragmento do Caos',         icon: 'cpu',     color: '#a855f7' },
+  piece_black_digitron:      { label: 'Fragmento do Black Digitron', icon: 'zap',   color: '#6366f1', image: require('../../assets/images/items/black_digitron.png') },
 };
 
 // ─── Category definitions ────────────────────────────────────────────────────
@@ -41,7 +42,7 @@ const CATEGORIES: { id: CraftCategory; label: string; icon: string; color: strin
   { id: 'brasao',   label: 'Brasão',   icon: 'shield',       color: '#8b5cf6' },
 ];
 
-const EVOLUTION_ITEM_IDS = new Set(['anel_sagrado', 'gehenna']);
+const EVOLUTION_ITEM_IDS = new Set(['anel_sagrado', 'gehenna', 'black_digitron', 'taikyoku_feather']);
 const ROUPA_ITEM_IDS = new Set(['blusa_social', 'bermuda_poliester', 'tenis_corrida', 'pulseira_ouro']);
 
 function getCategoryForRecipe(recipe: CraftRecipe): CraftCategory {
